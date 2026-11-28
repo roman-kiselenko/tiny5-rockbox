@@ -73,6 +73,14 @@ void ide_power_enable(bool on);
 
 bool charging_state(void);
 
+#ifdef HAVE_CHARGE_LIMIT
+/* Capping the charge: the power thread hands over the battery percentage
+ * with every poll, and the settings code the limit the user just chose.
+ * Implemented by the target. */
+void power_charge_limit(int level);
+void power_charge_limit_set(int percent);
+#endif
+
 #if (CONFIG_PLATFORM & PLATFORM_NATIVE)
 
 void power_init(void) INIT_ATTR;

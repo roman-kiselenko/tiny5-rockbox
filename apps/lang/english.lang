@@ -3483,6 +3483,20 @@
   </voice>
 </phrase>
 <phrase>
+  id: LANG_CHARGE_LIMIT
+  desc: battery charge limit, in the battery sub menu
+  user: core
+  <source>
+    *: "Charge limit"
+  </source>
+  <dest>
+    *: "Charge limit"
+  </dest>
+  <voice>
+    *: "Charge limit"
+  </voice>
+</phrase>
+<phrase>
   id: LANG_BATTERY_CAPACITY
   desc: in settings_menu
   user: core

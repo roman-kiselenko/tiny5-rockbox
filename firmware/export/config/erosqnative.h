@@ -110,6 +110,8 @@
 #define CONFIG_BATTERY_MEASURE (VOLTAGE_MEASURE | PERCENTAGE_MEASURE/*|CURRENT_MEASURE*/)
 #define CONFIG_CHARGING        CHARGING_MONITOR
 #define HAVE_SW_POWEROFF
+/* Charging can be capped at a chosen percentage to prolong the cell */
+#define HAVE_CHARGE_LIMIT
 
 #ifndef SIMULATOR
 #define HAVE_AXP2101_ADDON

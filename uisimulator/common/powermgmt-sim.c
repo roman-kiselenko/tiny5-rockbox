@@ -122,3 +122,17 @@ bool charging_state(void)
     return charging;
 }
 
+#ifdef HAVE_CHARGE_LIMIT
+/* The simulator has no real charger; the limit is accepted and remembered so
+ * the menu works, but there is nothing to switch off */
+void power_charge_limit(int level)
+{
+    (void)level;
+}
+
+void power_charge_limit_set(int percent)
+{
+    (void)percent;
+}
+#endif
+

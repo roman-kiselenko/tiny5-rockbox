@@ -411,7 +411,7 @@ struct user_settings
     int newui_theme;   /* new UI: 0 Dark, 1 Light, 2 Nord, 3 Gotham, 4 Rose Pine,
                         5 Tokyo Night, 6 One Light, 7 GitHub Light */
     int newui_style;   /* new UI selection: 0 Classic bar, 1 Minimal band */
-    int newui_font;    /* new UI: 0 Tiny5 Mono, 1 Source Code Pro */
+    int newui_font;    /* new UI: 0 Tiny5 Mono, 1 Kode Mono */
     bool newui_clock;  /* status bar clock */
 
 
@@ -495,6 +495,9 @@ struct user_settings
     int poweroff;   /* idle power off timer */
 #ifdef HAVE_USB_CHARGING_ENABLE
     int usb_charging;
+#endif
+#ifdef HAVE_CHARGE_LIMIT
+    int charge_limit; /* stop charging at this percentage, 100 = no limit */
 #endif
     /* device settings */
 

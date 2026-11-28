@@ -38,6 +38,7 @@
 #include "yesno.h"
 #include "talk.h"
 #include "powermgmt.h"
+#include "power.h"
 #include "playback.h"
 #include "screens.h"
 #ifdef HAVE_DIRCACHE
@@ -226,9 +227,32 @@ static int usbcharging_callback(int action,
 }
 MENUITEM_SETTING(usb_charging, &global_settings.usb_charging, usbcharging_callback);
 #endif /* HAVE_USB_CHARGING_ENABLE */
+
+#ifdef HAVE_CHARGE_LIMIT
+static int charge_limit_callback(int action,
+                                 const struct menu_item_ex *this_item,
+                                 struct gui_synclist *this_list)
+{
+    (void)this_item;
+    (void)this_list;
+    switch (action)
+    {
+        case ACTION_EXIT_MENUITEM: /* on exit */
+            power_charge_limit_set(global_settings.charge_limit);
+            break;
+    }
+    return action;
+}
+MENUITEM_SETTING(charge_limit, &global_settings.charge_limit,
+                 charge_limit_callback);
+#endif /* HAVE_CHARGE_LIMIT */
+
 MAKE_MENU(battery_menu, ID2P(LANG_BATTERY_MENU), 0, Icon_NOICON,
 #ifdef HAVE_USB_CHARGING_ENABLE
             &usb_charging,
+#endif
+#ifdef HAVE_CHARGE_LIMIT
+            &charge_limit,
 #endif
          );
 #ifdef HAVE_USB_MODE

@@ -923,6 +923,11 @@ const struct settings_list settings[] = {
                 "idle poweroff", UNIT_MIN, 0,60,1,
                 formatter_time_unit_0_is_off, getlang_time_unit_0_is_off,
                 set_poweroff_timeout),
+#ifdef HAVE_CHARGE_LIMIT
+    /* 100% means charge as usual; anything lower stops charging there */
+    INT_SETTING(F_PADTITLE, charge_limit, LANG_CHARGE_LIMIT, 100,
+                "charge limit", UNIT_PERCENT, 80, 100, 5, NULL, NULL, NULL),
+#endif
     INT_SETTING(F_BANFROMQS, max_files_in_playlist,
                 LANG_MAX_FILES_IN_PLAYLIST,
 #if   MEMORYSIZE > 1

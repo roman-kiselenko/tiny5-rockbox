@@ -21,6 +21,7 @@
 // whole file copied from m3k
 
 #include "power.h"
+#include "powermgmt.h"
 #include "adc.h"
 #include "system.h"
 #include "kernel.h"
@@ -31,6 +32,7 @@
 #include "axp-2101.h"
 #include "i2c-ingenic.h"
 #include "devicedata.h"
+#include "settings.h"
 
 unsigned short battery_level_disksafe = 3470;
 
@@ -48,6 +50,65 @@ unsigned short percent_to_volt_charge[11] =
 {
       3400, 3477, 3540, 3578, 3617, 3674, 3771, 3856, 3936, 4016, 4117
 };
+
+#ifdef HAVE_CHARGE_LIMIT
+/* Cap the charge at a chosen percentage: keeping a Li-ion cell at full all
+ * the time ages it, so charging can be stopped short of 100%. The AXP2101
+ * (hw4 and later) accepts a 0 mA charge current, which halts charging; the
+ * AXP192 in hw1-3 has no 0 mA step, so the limit is ignored there. Five
+ * percent of hysteresis keeps the charger from chattering at the threshold. */
+static int charge_limit = 100;     /* 100 = no limit */
+static bool charge_halted;
+static int charge_current = 780;   /* what the charger would otherwise use */
+
+static void charge_resume(void)
+{
+    if (charge_halted)
+    {
+        axp2101_set_charge_current(charge_current);
+        charge_halted = false;
+    }
+}
+
+static void charge_halt(void)
+{
+    if (!charge_halted)
+    {
+        axp2101_set_charge_current(0);
+        charge_halted = true;
+    }
+}
+
+/* Called by the power thread with every new battery reading */
+void power_charge_limit(int level)
+{
+    if (device_data.hw_rev < 4)
+        return;
+
+    if (charge_limit >= 100)
+    {
+        charge_resume();
+        return;
+    }
+
+    if (!power_input_present())
+        return; /* nothing to stop: not plugged in */
+
+    if (level >= charge_limit)
+        charge_halt();
+    else if (level <= charge_limit - 5)
+        charge_resume();
+}
+
+/* Called when the setting changes; act on it straight away */
+void power_charge_limit_set(int percent)
+{
+    if (percent < 80 || percent > 100)
+        percent = 100;
+    charge_limit = percent;
+    power_charge_limit(_battery_level());
+}
+#endif /* HAVE_CHARGE_LIMIT */
 
 void power_init(void)
 {
@@ -137,6 +198,12 @@ void power_init(void)
         axp_set_charge_current(780);
     }
 
+#ifdef HAVE_CHARGE_LIMIT
+    /* Respect whatever limit the settings carry before the power thread
+     * starts polling */
+    power_charge_limit_set(global_settings.charge_limit);
+#endif
+
 }
 
 #ifdef HAVE_USB_CHARGING_ENABLE
@@ -145,7 +212,13 @@ void usb_charging_maxcurrent_change(int maxcurrent)
     int devicever;
     devicever = device_data.hw_rev;
     if (devicever >= 4){
+#ifdef HAVE_CHARGE_LIMIT
+        /* remember the current so resuming after a halt uses it */
+        charge_current = maxcurrent;
+        axp2101_set_charge_current(charge_halted ? 0 : maxcurrent);
+#else
         axp2101_set_charge_current(maxcurrent);
+#endif
     } else {
         axp_set_charge_current(maxcurrent);
     }
@@ -174,6 +247,12 @@ bool charging_state(void)
     int devicever;
     devicever = device_data.hw_rev;
     if (devicever >= 4){
+#ifdef HAVE_CHARGE_LIMIT
+        /* Charging deliberately stopped by the limit: the cell is not taking
+         * current, so say so rather than showing a charging state */
+        if (charge_halted)
+            return false;
+#endif
         return axp2101_battery_status() == AXP2101_BATT_CHARGING;
     } else {
         return axp_battery_status() == AXP_BATT_CHARGING;
