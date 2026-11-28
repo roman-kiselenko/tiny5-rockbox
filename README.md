@@ -53,6 +53,14 @@ Kode Mono (215 KB).
   controller sleeps between packets, and the DAC and headphone amp are off when
   playing over Bluetooth. Battery use is logged and charted in
   System › View Battery Usage. → [docs/newui/POWER.md](docs/newui/POWER.md)
+- **Charge limiting.** Settings › General › System › Battery › **Charge limit**
+  stops charging at **80, 85, 90 or 95%**; **100%** is the default and charges as
+  usual. The power chip's charge current is set to 0 mA when the cell reaches
+  the limit and restored once it has fallen 5% below it, so the battery is held
+  in a band rather than kept at full. While charging is stopped the status bar
+  shows no `+`, and the readout behaves as if the player were on its own.
+  Hardware revision 4 only — hw1–hw3 use a chip with no 0 mA charge-current step
+  and ignore the setting.
 - **Cut down to one player.** No other targets, no plugins, no voice, no theme
   engine, no game-music codecs. The core is about 296k lines against roughly
   1.6M upstream. → [docs/CUT-DOWN.md](docs/CUT-DOWN.md)
