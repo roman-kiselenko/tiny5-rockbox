@@ -24,17 +24,18 @@ it to the root of the SD card — it contains the `.rockbox` folder. Unzipping
 over an existing install (`unzip -o rockbox-vX.Y.Z.zip -d /path/to/sdcard`)
 keeps your settings and Bluetooth pairings, because `.rockbox/config.cfg`,
 `bt_config.conf` and `bt_devices.txt` are not in the archive. The archive is
-about 2.6 MB: firmware, codecs and the UI font, Tiny5 Mono (452 KB).
+about 2.6 MB: firmware, codecs and the two UI fonts, Tiny5 Mono (452 KB) and
+Kode Mono (215 KB).
 
 ## Features
 
 - **A UI drawn in C** (`apps/newui/`): Home, Now Playing, Cover Flow, the file
   and database browsers, playlists, the settings menus, the System screens, the
   lock screen, pop-ups, the on-screen keyboard, the status bar and the boot
-  animation. Text-first, 9 px monospace, 16 px rows, a status bar in the page's
-  own colour, drawn shapes instead of bitmap icons, and no rules or borders —
-  bands are separated by colour only, like a terminal. The skin/theme engine and
-  WPS files are gone. → [docs/INTERFACE.md](docs/INTERFACE.md)
+  animation. Text-first, one monospace face at a time, 16 px rows, a status bar
+  in the page's own colour, drawn shapes instead of bitmap icons, and no rules
+  or borders — bands are separated by colour only, like a terminal. The
+  skin/theme engine and WPS files are gone. → [docs/INTERFACE.md](docs/INTERFACE.md)
 - **Cover Flow and album art.** Covers in a row with the centre one facing you;
   art rows in every list. JPEGs are decoded once and kept as pre-scaled
   thumbnails in `.rockbox/newui/thumbs` with a small RAM cache, because
@@ -55,10 +56,12 @@ about 2.6 MB: firmware, codecs and the UI font, Tiny5 Mono (452 KB).
 - **Cut down to one player.** No other targets, no plugins, no voice, no theme
   engine, no game-music codecs. The core is about 296k lines against roughly
   1.6M upstream. → [docs/CUT-DOWN.md](docs/CUT-DOWN.md)
-- **Fonts.** Tiny5 Mono for every slot of the UI — the clock, the battery,
-  track lengths, all of it. Latin, Greek, Cyrillic
-  and IPA. CJK is deferred, not dropped — `fonts/newui/mkfonts.sh` is kept as
-  the seed for a Chinese/Japanese/Korean build. → [docs/INTERFACE.md](docs/INTERFACE.md)
+- **Fonts.** Settings › General › Display › Font chooses the face for the whole
+  interface: **Tiny5 Mono** (9 px, the default — it carries the play, pause,
+  stop, lock and Bluetooth glyphs, and Latin, Greek, Cyrillic and IPA) or
+  **Kode Mono** (14 px, Latin only). CJK is deferred, not dropped —
+  `fonts/newui/mkfonts.sh` is
+  kept as the seed for a Chinese/Japanese/Korean build. → [docs/INTERFACE.md](docs/INTERFACE.md)
 
 ## Screenshots
 
@@ -93,7 +96,9 @@ What this project is built from:
 - **Broadcom BCM4343A1** — the player's Bluetooth chip, driven over UART (HCI
   H4) with its patchram firmware in `BCM4343A1_*.c`.
 - **Tiny5 Mono** by [Gissio](https://github.com/Gissio/font_Tiny5Mono), SIL
-  Open Font License 1.1 ([fonts/COPYING](fonts/COPYING)) — the UI font.
+  Open Font License 1.1 ([fonts/COPYING](fonts/COPYING)) — the default UI font.
+- **Kode Mono** by [Kanek](https://github.com/Kanek/KodeMono) — the optional UI
+  font; the `.ttf` is in `fonts/`, its upstream licence is not in the tree yet.
 - **Noto Sans CJK** (SIL OFL 1.1) — the deferred CJK faces; they are not in
   the tree and are no longer installed.
 - **Rockbox Utility** — the official way to put the Rockbox bootloader on the
@@ -110,6 +115,10 @@ Documentation:
 | [docs/newui/POWER.md](docs/newui/POWER.md) | the battery review, measurements and what is left |
 | [docs/BLUETOOTH.md](docs/BLUETOOTH.md) | Bluetooth: the stack, the driver, settings, cost |
 | [docs/CUT-DOWN.md](docs/CUT-DOWN.md) | what was removed from upstream and why it stays out |
-| [docs/UISIMULATOR](docs/UISIMULATOR) | upstream's simulator notes |
 | [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) | the release notes — one file per tag in `docs/releases/` |
 | [tutorial.md](tutorial.md) | a Rockbox API tutorial (drawing, drawmodes, buttons and tick timing, menus, file I/O, config files, battery/backlight/RTC, with a quick reference card). Written for iPod Video *plugins*, so it reads `rb->lcd_draw()` where this tree uses `lcd_draw()`; there is no plugin loader here, so nothing in it runs. Kept as a reference for API signatures and idioms when writing screen code. |
+
+## AI Disclosure
+
+I use LLMs for code generation/research/assistance/etc. Built with a combination of PI and open-weight models. Open models used include: Qwen 3.8 Flash-Next and 27B Dense, and Inkling 2 Mini.
+

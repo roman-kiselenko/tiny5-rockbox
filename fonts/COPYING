@@ -188,3 +188,10 @@ https://github.com/Gissio/font_Tiny5Mono
 
 This font software is licensed under the SIL Open Font License, Version 1.1,
 the same licence as the Sazanami fonts above.
+
+----- License for Kode Mono (14-KodeMono-Regular) -----
+Kode Mono Regular by Kanek, https://github.com/Kanek/KodeMono
+(fonts/KodeMono-Regular.ttf, converted to 14-KodeMono-Regular.fnt with
+tools/convttf). The .ttf in this tree carries no licence text and the upstream
+repository is no longer reachable at that address: before shipping a build with
+Kode Mono installed, find the current upstream licence and record it here.

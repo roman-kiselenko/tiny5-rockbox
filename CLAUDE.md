@@ -44,9 +44,12 @@ Other build types still supported: `--type=w` (warble codec test tool),
 `u` USB serial, `m` small C lib, `x` LTO). Profiling (`p`) does not build on
 MIPS (also broken upstream).
 
-The UI's font is committed as `.fnt` (`fonts/newui/08-Tiny5Mono.fnt`, from
-`08-Tiny5Mono.bdf` via `convbdf`), so a normal build needs no FreeType. It is
-the only face the UI draws with. The Noto CJK faces are not committed;
+The UI's faces are committed as `.fnt`: `fonts/newui/08-Tiny5Mono.fnt` (from
+`08-Tiny5Mono.bdf` via `convbdf`) and `fonts/newui/14-KodeMono-Regular.fnt` (from
+`fonts/KodeMono-Regular.ttf` via `convttf`). A normal build needs no FreeType.
+`newui_font` picks one of the two for the whole interface; Tiny5 Mono is the
+default because it carries the transport and status glyphs and the Cyrillic the
+UI can be asked to draw. The Noto CJK faces are not committed;
 `make -C tools convttf` (needs libfreetype-dev) plus `fonts/newui/mkfonts.sh`
 generates them when a CJK build is started.
 
@@ -57,7 +60,8 @@ Install on the player: unzip `rockbox.zip` to the SD card root (it contains
 `.rockbox/`). The owner's card keeps settings and Bluetooth pairings in
 `.rockbox/` (`config.cfg`, `bt_config.conf`, `bt_devices.txt`): unzip over the
 existing folder (`unzip -o`) and check those files are unchanged. The archive
-is ~2.6 MB: firmware, codecs and Tiny5 Mono (452 KB). An older install still
+is ~2.6 MB: firmware, codecs and the two UI faces, Tiny5 Mono (452 KB) and Kode
+Mono (215 KB). An older install still
 has `.rockbox/fonts/newui-*.fnt` on the card (the Noto CJK faces, 27 MB) — they
 are no longer installed and can be deleted.
 
@@ -139,7 +143,9 @@ See `docs/newui/POWER.md` for the plan, measurements and what is left.
 Done: no drawing while the screen is off; the LCD waits for the end of a frame
 on interrupts instead of polling; the Broadcom controller's sleep mode is
 enabled (BT_WAKE asserted only while sending); the DAC and headphone amp are
-off when playing over Bluetooth. X1000 CPU-idle statistics are always built in
+off when playing over Bluetooth. Charging can be capped at 80–95% (Settings ›
+General › System › Battery › Charge limit; 100% = off, hw4 only). X1000 CPU-idle
+statistics are always built in
 (System › Debug › CPU idle) and there is a temporary 1008 / 252 MHz switch in
 the target debug menu. Not done: CPU frequency scaling (the biggest remaining
 gain).
@@ -157,7 +163,7 @@ v0.0.3), and uploads it to the tag's release, creating the release if the tag
 has none. **Each tag has its own notes
 file**, `docs/releases/<tag>.md`, which becomes that release's description;
 `docs/RELEASE_NOTES.md` indexes them. Write the notes before the tag (the
-workflow checks out the tag). The next release is **v0.0.3**. The splash prints two
+workflow checks out the tag). The next release is **v0.0.4**. The splash prints two
 versions: the Rockbox build revision (`RBVERSION`) and, in grey, the repository
 tag as `Tiny5 UI: vX.Y.Z`. `tools/version.sh --release` resolves the tag (HEAD's
 tag, or the release the RELEASE_NOTES table says is next) and `genversion.sh`
@@ -186,10 +192,12 @@ how it differs from the original plan — is in `docs/newui/PLAN.md`.
    Flow stayed because it works, not because the iPod had it. Some comments in
    `apps/newui/` still say "as on the iPod" — they are leftovers.
 3. **Font: Tiny5 Mono** (9 px, SIL OFL 1.1,
-   https://github.com/Gissio/font_Tiny5Mono) for every UI slot; rows are 16 px,
-   art rows 48 px, two-line rows 24 px, status bar 22 px. Latin, Greek,
-   Cyrillic and IPA only.
-4. **CJK is deferred, not dropped.** Tiny5 Mono is the only font installed. `fonts/newui/mkfonts.sh` (with `tools/convttf`) is kept
+   https://github.com/Gissio/font_Tiny5Mono) in every UI slot; Kode Mono Regular
+   (14 px) is the alternative, also chosen for the whole interface at once. Rows
+   are 16 px, art rows 48 px, two-line rows 24 px, status bar 22 px. Tiny5 covers
+   Latin, Greek, Cyrillic and IPA; Kode Mono only Latin.
+4. **CJK is deferred, not dropped.** Tiny5 Mono and Kode Mono are the only faces
+   installed. `fonts/newui/mkfonts.sh` (with `tools/convttf`) is kept
    as the seed for a Chinese/Japanese/Korean build; the Noto faces themselves are
    no longer in the tree.
 5. **Cover Flow over the music database.**
@@ -229,7 +237,8 @@ how it differs from the original plan — is in `docs/newui/PLAN.md`.
      music is playing.
 6. **Look settings** (`Settings › General › Display`): `newui_theme`
    (dark, light, nord, gotham, rose-pine, tokyo-night, one-light, github-light),
-   `newui_style` (classic accent band / minimal band), `newui_clock`. The
+   `newui_style` (classic accent band / minimal band), `newui_font` (tiny5,
+   kodemono), `newui_clock`. The
    accent is derived from the theme, there is no accent setting. Plus
    `skip_startup_anim`.
 7. **Home carries the collection.** Along its bottom edge, in the theme's
@@ -279,7 +288,7 @@ how it differs from the original plan — is in `docs/newui/PLAN.md`.
   upstream), `docs/DEVELOPING.md` (build types, simulator testing, releases).
   The README is a short introduction that links to these.
 - `docs/README` — build and install in detail; `fonts/README` — the rules for
-  fonts in this tree; `docs/UISIMULATOR` is upstream's generic simulator doc.
+  fonts in this tree.
 - **`tutorial.md`** — a long Rockbox API tutorial (LCD drawing, drawmodes,
   text, buttons and tick timing, menus, yes/no, keyboard input, file I/O,
   `configfile`, battery/backlight/RTC, the quick-reference card at the end).

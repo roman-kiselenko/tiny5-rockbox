@@ -423,20 +423,13 @@ sub buildzip {
         }
     }
 
+    # Only the licences belong on the card: this tree has no skins, no manual
+    # and no upstream docs to ship.
     glob_mkdir("$temp_dir/docs");
     for(("COPYING",
-         "LICENSES",
-         "KNOWN_ISSUES"
+         "LICENSES"
         )) {
         copy("$ROOT/docs/$_", "$temp_dir/docs/$_.txt");
-    }
-    if ($fonts) {
-        copy("$ROOT/docs/profontdoc.txt", "$temp_dir/docs/profontdoc.txt");
-    }
-    for(("sample.colours",
-         "sample.icons"
-        )) {
-        copy("$ROOT/docs/$_", "$temp_dir/docs/$_");
     }
 
     # and the info file

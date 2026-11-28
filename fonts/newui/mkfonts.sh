@@ -1,13 +1,17 @@
 #!/bin/sh
-# Fonts for the new UI. Two parts:
+# Fonts for the new UI. Three parts:
 #
-# 1. Tiny5 Mono - the font the UI actually uses, for every slot.
+# 1. Tiny5 Mono - the default UI face, used for every slot.
 #    SIL OFL 1.1, https://github.com/Gissio/font_Tiny5Mono. A 9 px pixel font
-#    covering Latin, Greek, Cyrillic and IPA (no CJK or Hangul). Its .fnt is
-#    committed, so a normal build converts nothing; convbdf needs no scaling,
-#    the font is used at its native size.
+#    covering Latin, Greek, Cyrillic and IPA (no CJK or Hangul), and the only
+#    face with the transport/status glyphs. Its .fnt is committed, so a normal
+#    build converts nothing; convbdf needs no scaling, the font is used at its
+#    native size.
 #
-# 2. Noto Sans CJK JP (SIL OFL 1.1) - Latin,
+# 2. Kode Mono Regular - the optional face (Settings > General > Display > Font),
+#    14 px, Latin only: fonts/KodeMono-Regular.ttf through tools/convttf.
+#
+# 3. Noto Sans CJK JP (SIL OFL 1.1) - Latin,
 #    Greek, Cyrillic and Chinese, Japanese and Korean (kana, Han in Japanese
 #    shapes, Hangul). The UI used these before Tiny5 and they are not
 #    committed any more: this part is the seed for a future

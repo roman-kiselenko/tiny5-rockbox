@@ -128,13 +128,14 @@ bool ui_transition_run(int x, int y, int w, int h);
 /* --- fonts (ui_font.c) --- */
 
 enum ui_font {
-    /* All five are Tiny5 Mono (9 px) for now; the slots stay separate so
-     * the sizes can diverge again without touching the callers. */
+    /* Each face fills all five slots at its own size - Tiny5 Mono 9 px, Kode
+     * Mono 14 px. The slots stay separate so the sizes can diverge again
+     * within a face without touching the callers. */
     UI_FONT_SMALL,  /* times, counts, status bar */
     UI_FONT_BODY,   /* secondary text (artist, album, setting values) */
     UI_FONT_ROW,    /* list rows (also the default UI font) */
     UI_FONT_TITLE,  /* titles */
-    UI_FONT_BIG,    /* fast-scroll letter, lock screen clock */
+    UI_FONT_BIG,    /* fast-scroll letter, option-select titles */
     UI_FONT_COUNT
 };
 

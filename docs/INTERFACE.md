@@ -7,17 +7,19 @@ grid, colours, fonts, rows, motion and every screen — is in
 Everything on screen is drawn by hand in C (`apps/newui/`): Home, Now Playing,
 Cover Flow, the file and database browsers, playlists, the settings menus, the
 System screens, the lock screen, pop-ups, the on-screen keyboard, the USB
-screen, the status bar and the boot animation. It is a text-first layout in a
-9 px monospace font: 16 px rows, a 22 px status bar in the page's own colour,
-nothing but the covers as graphics, and no rules or borders — bands are
-separated by colour only, the way a terminal does it.
+screen, the status bar and the boot animation. It is a text-first layout in one
+monospace face at a time — Tiny5 Mono at 9 px by default, Kode Mono at 14 px —
+with 16 px rows, a 22 px status bar in the page's own colour, nothing but the
+covers as graphics, and no rules or borders: bands are separated by colour only,
+the way a terminal does it.
 
 ## Screens
 
 - **Boot**: the Rockbox icon, cut from the logo's outline, fades in over 2 s in
   the bottom-left corner at half the screen height; the two rows above it read
-  `Rockbox: <build revision>` and, in grey, `Tiny5 UI: v0.0.3` — the release tag
-  the tree is tagged with. It holds a second before the first screen.
+  `Rockbox: <build revision>` and, in grey, `Tiny5 UI: <release tag>` — the tag
+  the tree is on (see `docs/RELEASE_NOTES.md`). It holds a second before the
+  first screen.
 - **Home** is the root screen: Now Playing (or resume), Music (the tag
   database), Cover Flow, Files, Playlists, Bluetooth, Settings, System. Along
   the bottom edge, in grey, the music database: its number of tracks and their
@@ -41,10 +43,11 @@ separated by colour only, the way a terminal does it.
   while fast-scrolling a list.
 - **Looks**: Dark, Light, Nord, Gotham, Rose Pine, Tokyo Night, One Light or
   GitHub Light theme (the same layout, `Settings › General › Display`), Classic
-  or Minimal selection, and an optional status bar clock. The accent is part of
-  the theme, not a separate choice. The status bar shows
+  or Minimal selection, the UI font, and an optional status bar clock. The
+  accent is part of the theme, not a separate choice. The status bar shows
   the play state, clock, Bluetooth and the battery as a number (red under 20%,
-  with a `+` while charging).
+  with a `+` while charging — no `+` once the charge limit is reached, because
+  charging has stopped).
 
 ## Controls
 
@@ -60,15 +63,29 @@ separated by colour only, the way a terminal does it.
 
 ## Fonts and languages
 
-The UI is **Tiny5 Mono** (9 px tall, SIL OFL 1.1) —
-[Gissio/font_Tiny5Mono](https://github.com/Gissio/font_Tiny5Mono) — so a row is
-16 px and the readout screens fit the panel. It carries Latin, Greek, Cyrillic
-and IPA, so Russian and other Cyrillic text display, using Rockbox's normal
-language files and codepages. (The v1.1 build of the base repo still draws
-everything in Noto Sans CJK, the UI font before the switch to Tiny5.)
+**Settings › General › Display › Font** picks the face for the whole interface:
 
-The face is committed as `.fnt` (`fonts/newui/08-Tiny5Mono.fnt`, converted from
-`08-Tiny5Mono.bdf` with `convbdf`), so a normal build needs no FreeType.
+- **Tiny5 Mono** (9 px tall, SIL OFL 1.1) —
+  [Gissio/font_Tiny5Mono](https://github.com/Gissio/font_Tiny5Mono) — the
+  default. It is the only face with the transport and status glyphs the status
+  bar and the menus use (⏵ ⏸ ⏹ ⏩ ⏪ ⏺ 🔒, `BT`, the `>` chevron), so it is the
+  safe choice.
+- **Kode Mono** (14 px) — [Kanek/KodeMono](https://github.com/Kanek/KodeMono) —
+  taller and more even. It has no glyphs for those symbols, and no Cyrillic: with
+  it selected, the status-bar and row marks fall back to the font's default glyph
+  and Cyrillic text does not read.
+
+Tiny5 Mono covers Latin, Greek, Cyrillic and IPA, so Russian and other Cyrillic
+text displays, using Rockbox's normal language files and codepages; Kode Mono is
+Latin plus a few Greek and math symbols. Rows stay 16 px either way; only the
+glyph height changes, so switching a face reflows nothing. (The v1.1 build of the
+base repo still draws everything in Noto Sans CJK, the UI font before the switch
+to Tiny5.)
+
+The faces are committed as `.fnt` — `fonts/newui/08-Tiny5Mono.fnt`, converted
+from `08-Tiny5Mono.bdf` with `convbdf`, and `fonts/newui/14-KodeMono-Regular.fnt`,
+converted from `fonts/KodeMono-Regular.ttf` with `convttf` — so a normal build
+needs no FreeType.
 
 **CJK is not supported yet.** The Noto Sans CJK JP faces (14/18/20/22/40 px,
 SIL OFL 1.1) from an earlier iteration of the UI are no longer in the tree —

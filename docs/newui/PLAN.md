@@ -133,10 +133,18 @@ palette's greys; green, orange, purple and teal stay unused.
 
 ### Font
 
-One font, **Tiny5 Mono** — [Gissio/font_Tiny5Mono](https://github.com/Gissio/font_Tiny5Mono),
-SIL OFL 1.1, 9 px tall, 7 px ascent, 5 px cap height, 6 px per character. `ui_font()` has five slots — small, body, row, title, big — all pointing
-at the same face today; the enum stays so the sizes can diverge later without
-touching the callers.
+Two faces, one of them chosen in Settings › General › Display › Font:
+
+- **Tiny5 Mono** — [Gissio/font_Tiny5Mono](https://github.com/Gissio/font_Tiny5Mono),
+  SIL OFL 1.1 — 9 px tall, 7 px ascent, 5 px cap height, 6 px per character. The
+  default, and the only face carrying the transport and status glyphs.
+- **Kode Mono Regular** — [Kanek/KodeMono](https://github.com/Kanek/KodeMono) —
+  14 px, converted from the committed `.ttf` with `tools/convttf`.
+
+`ui_font()` has five slots — small, body, row, title, big — and each face fills
+all five at its own size; the enum stays so the sizes can diverge later without
+touching the callers. Choosing a face pins it for every screen at once, the
+generic lists, menus and status bar included (`ui_pin_font()` in `ui_font.c`).
 
 The font is installed by `buildzip.pl` from `fonts/newui/`; glyph bitmaps are
 loaded from the card into the font cache on demand, so the file size costs disk
@@ -231,7 +239,8 @@ many tracks it holds and their total playing time (`1246 tracks · 41 h 12 min`)
 The total is summed from the database
 once and cached, rescanned when the database is rescanned or rebuilt, and Home
 refreshes the line as a build finishes. While the database is not searchable the
-ready yet [3/12]`), and when it holds nothing, `No music in the database`.
+line says so instead (`Music database not ready yet [3/12]`), and when it holds
+nothing, `No music in the database`.
 
 Back on Home returns to the first row. Boot: the Rockbox icon fades in over 2 s
 (§4.4) into the bottom-left corner with the firmware version above it, holds a
@@ -346,7 +355,7 @@ show — is a flat 6 px band of track with the fill over it, no pill ends.
 list widget: values in grey on the right of the row. New in Settings › General
 › Display: **theme** (Dark, Light, Nord, Gotham, Rose Pine, Tokyo Night, One
 Light, GitHub Light), **selection style** (Classic accent band / Minimal band),
-**status bar clock**. The accent comes from the theme. Theme Settings and the Bluetooth submenu are
+**font** (Tiny5 Mono / Kode Mono), **status bar clock**. The accent comes from the theme. Theme Settings and the Bluetooth submenu are
 gone — Bluetooth is a Home item.
 
 ### 4.8 System screens
@@ -363,7 +372,7 @@ gone — Bluetooth is a Home item.
 
 | Screen | As built |
 |---|---|
-| Lock screen | Power locks the keys and blanks the display from any screen; the lock screen shows the clock, the date and the playing track as text, centred. Power or double-press Centre unlocks |
+| Lock screen | Power locks the keys and blanks the display from any screen; the lock screen shows the playing track's cover — the Rockbox clef when the album has no art, the clef square alone when nothing is playing — with the track as text below it, the whole block centred. No clock or date. Power or double-press Centre unlocks |
 | Text entry | Wheel-driven character strip, text in a field at the top |
 | USB connected | Full-width status bar, USB glyph, "Connected", battery |
 | Boot / shutdown | The Rockbox icon, code-drawn from the logo, faded in bottom-left with the Rockbox revision and the Tiny5 tag / "Goodbye" |
@@ -376,8 +385,8 @@ gone — Bluetooth is a Home item.
 ```
 apps/newui/
   ui.h          design tokens: sizes, colours, the API
-  ui_style.c    the seven palettes, the two selection styles, the accents
-  ui_font.c     loading the UI font
+  ui_style.c    the eight palettes, the two selection styles, the accents
+  ui_font.c     the two UI faces, the setting that picks one, the five slots
   ui_draw.c     primitives: rects, gradients, rounded corners, alpha, text
                 with ellipsis, the drill chevron
   ui_status.c   the status bar
@@ -442,7 +451,7 @@ Connects to: `tagtree.c`/`tagcache.c` (library), `playback.c` events,
 | # | Risk | Outcome |
 |---|---|---|
 | 1 | Drawing speed on the X1000 | Resolved. Measured in the gallery: clearing the screen 0.64 ms, a full `lcd_update()` 15.4 ms (65 fps). Frame delivery, not drawing, is the limit; Cover Flow is capped at 30 fps while music plays, and small changes use `lcd_update_rect()` |
-| 2 | Anti-aliased fonts need FreeType and a large file | Sidestepped: Tiny5 Mono is a 9 px bitmap font, 452 KB, no conversion needed at build time. The 27 MB of Noto CJK faces the UI used to carry are gone |
+| 2 | Anti-aliased fonts need FreeType and a large file | Sidestepped: the UI faces are bitmap `.fnt` files — Tiny5 Mono 9 px at 452 KB, Kode Mono 14 px at 215 KB — and a build needs no conversion. The 27 MB of Noto CJK faces the UI used to carry are gone |
 | 3 | The theme engine touched 37 files | Removed (phase 8) without breaking the menus; the list widget is the only restyling point left |
 | 4 | Album art: JPEG decode is slow, libraries without art look empty | Solved by the thumbnail cache (`ui_thumb.c`) and a placeholder only where a cover is genuinely missing |
 | 5 | Database dependency for Cover Flow | Album lists are built in one pass over the database when Cover Flow opens, and reused while the database is unchanged. No database format change was needed |
@@ -456,11 +465,12 @@ Connects to: `tagtree.c`/`tagcache.c` (library), `playback.c` events,
 
 1. **No iPod-style design.** The classic iPod's silver bars, rounded selection
    cards and page dots are not the target any more; the interface is a compact,
-   text-first design sized by one 9 px monospace font. Cover Flow stayed because
-   it works, not because the iPod had it.
-2. **Font**: Tiny5 Mono for every UI slot (was Noto Sans CJK JP, before that
-   Nimbus Sans, before that Source Sans 3). Glyphs load from the card, so file
-   size costs disk, not RAM.
+   text-first design sized by one monospace face at a time. Cover Flow stayed
+   because it works, not because the iPod had it.
+2. **Font**: Tiny5 Mono by default in every UI slot (Kode Mono as the
+   alternative), so nothing is typeset in two faces at once (was Noto Sans CJK JP,
+   before that Nimbus Sans, before that Source Sans 3). Glyphs load from the card,
+   so file size costs disk, not RAM.
 3. **CJK**: deferred, not abandoned — `fonts/newui/mkfonts.sh` stays for a
    later build; the generated faces are not committed until one exists.
 4. **Back** always goes to the parent screen, including from Now Playing.
