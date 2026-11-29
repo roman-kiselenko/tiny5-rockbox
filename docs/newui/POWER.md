@@ -90,3 +90,29 @@ the gain, then step 4, and CPU scaling (step 3) last.
 | 4. SD controller idle | Skipped | The controller already runs in its low-power mode (`MSC_LPM`), which stops the card clock between transfers. Gating its own clock would save ~1 mW at the risk of the card if registers aren't kept; bigger reads save ~6% of command overhead on a card that is woken only every few minutes |
 | 5. Larger audio buffer | Skipped | Same reasoning: refills are already rare |
 | 6. Bluetooth low power | Done | Pausing already suspends the A2DP stream (after the mixer's 3 s of silence) and Bluedroid's PM puts the link in sniff after 7 s. The missing part was the controller: BT_WAKE was held for good and Broadcom's sleep mode never enabled, so it never slept. Now enabled (Write_Sleep_Mode, 0xFC27) with BT_WAKE asserted only while sending, after a self-check at each start (System > Debug > Bluetooth heap info shows "controller sleep") |
+| 7. Charge limiting | Done | Settings > General > System > Battery > Charge limit: 80-95%, or 100% (off). See "Charge limiting" below |
+
+## Charge limiting
+
+A Li-ion cell ages fastest when it is held at full charge, so charging can be
+stopped short of 100%. **Settings › General › System › Battery › Charge limit**
+offers 80, 85, 90, 95 and 100 (no limit); the limit takes effect immediately and
+is remembered in `config.cfg` (`charge limit: 80`).
+
+How it works (`firmware/target/mips/ingenic_x1000/erosqnative/power-erosqnative.c`):
+
+- The AXP2101 (hw4 and later) accepts a **0 mA** constant-charge current, which
+  halts charging; the power thread re-applies the decision with every battery
+  poll, so no polling loop is added.
+- Five percent of hysteresis: charging stops at the limit and starts again when
+  the cell has dropped 5% below it. The charge therefore lives in a band, e.g.
+  75–80% with an 80% limit, instead of the charger switching on and off at one
+  value.
+- While halted, `charging_state()` reports "not charging", so the status bar
+  shows no charging indicator and the battery readout behaves as on battery.
+- The USB stack's charge-current changes go through the same gate, so enabling
+  USB charging cannot restart a charge that the limit stopped; the current it
+  asks for is remembered and used when charging resumes.
+- hw1–hw3 use the AXP192, whose charge-current table starts at 100 mA — there is
+  no way to stop, so the limit is ignored there. The limit also does nothing
+  when the player is not plugged in.

@@ -20,9 +20,7 @@
 
 /* The lock screen (PLAN.md §4.8), shown while the keys are locked:
  *
- *                 12:41
- *              Thu 15 Oct
- *
+ *              [ album cover ]
  *              Come Together
  *              The Beatles
  *              Abbey Road
@@ -30,9 +28,11 @@
  *
  * Press Power or double-press Centre to unlock
  *
- * The keys are locked, not the player: the track readout is the one from
- * Now Playing, minus the progress band. Called from action.c's softlock
- * handling, so it reads buttons directly rather than through get_action(). */
+ * The cover is the playing track's own: the Rockbox clef marks an album with
+ * no art, and the clef square stands alone when nothing is playing. The keys
+ * are locked, not the player: the track readout is the one from Now Playing,
+ * minus the progress band. Called from action.c's softlock handling, so it
+ * reads buttons directly rather than through get_action(). */
 
 #include "config.h"
 #include <stdio.h>
@@ -48,26 +48,25 @@
 #include "lcd.h"
 #include "metadata.h"
 #include "misc.h"
-#include "settings.h"
-#include "timefuncs.h"
 #include "viewport.h"
 #include "ui.h"
 
 #define DOUBLE_TAP  (HZ / 2)
-#define LOCK_GAP    18              /* between the date and the track */
-#define LOCK_LINE_H UI_LINE_H       /* one line of the track readout */
+#define LOCK_ART_MAX  120   /* the cover: as big as Now Playing lets it be */
+#define LOCK_ART_MIN   64   /* smaller than this, leave the room empty */
+#define LOCK_ART_GAP    12  /* air between the cover and the first line */
+#define LOCK_LINE_H UI_LINE_H  /* one line of the track readout */
 
-/* the clock and date, then the playing track as text, centred together in
-   the room above the unlock hint */
+/* the cover, then the playing track as text, centred as a block in the room
+   above the unlock hint */
 static void draw(struct viewport *vp)
 {
     struct viewport *last = lcd_set_viewport(vp);
-    const int big = ui_font(UI_FONT_BIG), body = ui_font(UI_FONT_BODY);
-    const int small = ui_font(UI_FONT_SMALL), row = ui_font(UI_FONT_ROW);
-    const int big_h = font_get(big)->height, body_h = font_get(body)->height;
+    const int body = ui_font(UI_FONT_BODY), small = ui_font(UI_FONT_SMALL);
+    const int row = ui_font(UI_FONT_ROW);
     const int row_h = font_get(row)->height;
     const int tw = vp->width - 2 * UI_MARGIN;
-    char buf[64], name[64], file[64];
+    char name[64], file[64];
 
     ui_fill_rect(0, 0, vp->width, vp->height, UI_COL_BG);
 
@@ -86,27 +85,27 @@ static void draw(struct viewport *vp)
     }
     int lines = (title != NULL) + (artist != NULL) + (album != NULL)
               + (fmt != NULL);
+    int text_h = lines ? LOCK_ART_GAP + (lines - 1) * LOCK_LINE_H + row_h : 0;
 
-    int content_h = big_h + body_h
-                  + (lines ? LOCK_GAP + (lines - 1) * LOCK_LINE_H + row_h : 0);
-    int y = MAX((hint_y - content_h) / 2, 4);
+    /* the cover takes what is left above the readout; it is dropped only
+       when the track has so many lines that no square would fit */
+    int art = MIN(LOCK_ART_MAX,
+                  hint_y - 2 * UI_MARGIN - text_h);
+    if (art < LOCK_ART_MIN)
+        art = 0;
 
-    struct tm *tm = get_time();
-    int hour = tm->tm_hour;
-    if (global_settings.timeformat)
+    int y = MAX((hint_y - art - text_h) / 2, UI_MARGIN);
+
+    if (art)
     {
-        hour %= 12;
-        if (hour == 0)
-            hour = 12;
+        const struct bitmap *bm = id3 ? ui_art_current(art) : NULL;
+        int x = (vp->width - art) / 2;
+        if (bm)
+            ui_art_draw(bm, x, y, art, 0);
+        else
+            ui_art_placeholder(x, y, art, 0);
+        y += art + LOCK_ART_GAP;
     }
-    snprintf(buf, sizeof(buf), global_settings.timeformat ? "%d:%02d" : "%02d:%02d",
-             hour, tm->tm_min);
-    ui_text(UI_MARGIN, y, big, UI_COL_TEXT, buf, tw, 0);
-    y += big_h;
-    snprintf(buf, sizeof(buf), "%s %d %s", str(LANG_WEEKDAY_SUNDAY + tm->tm_wday),
-             tm->tm_mday, str(LANG_MONTH_JANUARY + tm->tm_mon));
-    ui_text(UI_MARGIN, y, body, UI_COL_TEXT2, buf, tw, 0);
-    y += body_h + LOCK_GAP;
 
     /* the playing track, one line each */
     if (title)
@@ -125,12 +124,12 @@ static void draw(struct viewport *vp)
     lcd_set_viewport(last);
 }
 
-/* a value that changes when the screen should be redrawn */
+/* a value that changes when the screen should be redrawn: the track, or the
+   fact that nothing is playing */
 static unsigned long state(void)
 {
-    struct tm *tm = get_time();
-    unsigned long h = tm->tm_min * 60 + tm->tm_hour;
     struct mp3entry *id3 = audio_status() ? audio_current_track() : NULL;
+    unsigned long h = id3 ? 1 : 0;
     if (id3)
         for (const char *p = id3->path; *p; p++)
             h = h * 33 + (unsigned char)*p;

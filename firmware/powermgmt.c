@@ -270,6 +270,12 @@ static void battery_status_update(void)
         level = voltage_to_battery_level(voltage_now);
     }
 
+#ifdef HAVE_CHARGE_LIMIT
+    /* Stop taking charge once the battery has reached the percentage the
+     * user set as the limit (100% means no limit) */
+    power_charge_limit(level);
+#endif
+
 #if   defined(HAVE_TIME_ESTIMATION)
     /* TODO: This is essentially a bad version of coloumb counting,
      * so in theory using coloumb counters when they are available

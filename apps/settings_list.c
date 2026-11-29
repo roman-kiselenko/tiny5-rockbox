@@ -914,12 +914,20 @@ const struct settings_list settings[] = {
     CHOICE_SETTING(0, newui_style, LANG_NEWUI_STYLE, 0, "selection style",
                    "classic,minimal", NULL, 2,
                    ID2P(LANG_NEWUI_STYLE_CLASSIC), ID2P(LANG_NEWUI_STYLE_MINIMAL)),
+    CHOICE_SETTING(0, newui_font, LANG_NEWUI_FONT, 0, "font",
+                   "tiny5,kodemono", NULL, 2,
+                   ID2P(LANG_NEWUI_FONT_TINY5), ID2P(LANG_NEWUI_FONT_KODEMONO)),
     OFFON_SETTING(0, newui_clock, LANG_NEWUI_CLOCK, true, "status bar clock", NULL),
     /* system */
     INT_SETTING(F_TIME_SETTING, poweroff, LANG_POWEROFF_IDLE, 10,
                 "idle poweroff", UNIT_MIN, 0,60,1,
                 formatter_time_unit_0_is_off, getlang_time_unit_0_is_off,
                 set_poweroff_timeout),
+#ifdef HAVE_CHARGE_LIMIT
+    /* 100% means charge as usual; anything lower stops charging there */
+    INT_SETTING(F_PADTITLE, charge_limit, LANG_CHARGE_LIMIT, 100,
+                "charge limit", UNIT_PERCENT, 80, 100, 5, NULL, NULL, NULL),
+#endif
     INT_SETTING(F_BANFROMQS, max_files_in_playlist,
                 LANG_MAX_FILES_IN_PLAYLIST,
 #if   MEMORYSIZE > 1

@@ -64,12 +64,24 @@ placeholder, useless for a screenshot. `ci/screens.sh` refuses to run with no
 music in `simdisk/music`.
 
 Nothing else is shot on purpose: the remaining screens are the same rows drawn
-by the same widget, and the lock screen cannot be caught headlessly anyway —
-entering it needs a key press while the keys are locked, and the press that
-wakes the screen also ends it.
+by the same widget. The lock screen can be caught, but only deliberately —
+Power locks the keys, and the next key press brings the lock screen up and keeps
+it there until Power is pressed again, which is the moment to shoot:
 
-Settings in `simdisk/.rockbox/config.cfg` are read exactly as on the player,
-by their config names: `theme: nord`, `selection style: minimal`.
+```text
+wait 12000
+press power     # lock
+press play      # any key shows the lock screen and waits
+wait 1000
+shot lock
+quit
+```
+
+With nothing playing it shows the clef square; with a track it shows that track's
+cover, so the same script through the file browser gives the art version.
+
+Settings in `simdisk/.rockbox/config.cfg` are read exactly as on the player, by
+their config names: `theme: nord`, `selection style: minimal`, `font: kodemono`.
 
 ## Fonts
 
@@ -82,10 +94,21 @@ cc -O2 -o /tmp/convbdf tools/convbdf.c
 ```
 
 `tools/convttf` reads a TrueType font with FreeType (needs libfreetype-dev) and
-is what `fonts/newui/mkfonts.sh` uses for the CJK faces.
+makes the other faces: Kode Mono from `fonts/KodeMono-Regular.ttf`, and the CJK
+faces `fonts/newui/mkfonts.sh` generates when a Chinese/Japanese/Korean build is
+wanted. Check the result's height with the header — the size field is at offset
+6 of the `.fnt`:
 
-The UI font is committed, so a build needs no conversion step. The name is the
-glyph height in pixels, per the rules in [fonts/README](../fonts/README).
+```bash
+od -A n -t u1 -j 6 -N 2 fonts/newui/14-KodeMono-Regular.fnt | tr -d ' '   # 14
+```
+
+Every face in `fonts/newui/` is installed on the card, and the one the UI draws
+with is picked by the `newui_font` setting (`font: tiny5|kodemono` in
+`config.cfg`). Names follow the glyph height in pixels, per the rules in
+[fonts/README](../fonts/README). A codepoint the selected face does not have
+falls back to the font's default glyph, which is why Tiny5 Mono — the face that
+carries the transport and status symbols — is the default.
 
 ## Marks from the logo
 

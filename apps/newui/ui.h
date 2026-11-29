@@ -128,19 +128,23 @@ bool ui_transition_run(int x, int y, int w, int h);
 /* --- fonts (ui_font.c) --- */
 
 enum ui_font {
-    /* All five are Tiny5 Mono (9 px) for now; the slots stay separate so
-     * the sizes can diverge again without touching the callers. */
+    /* Each face fills all five slots at its own size - Tiny5 Mono 9 px, Kode
+     * Mono 14 px. The slots stay separate so the sizes can diverge again
+     * within a face without touching the callers. */
     UI_FONT_SMALL,  /* times, counts, status bar */
     UI_FONT_BODY,   /* secondary text (artist, album, setting values) */
     UI_FONT_ROW,    /* list rows (also the default UI font) */
     UI_FONT_TITLE,  /* titles */
-    UI_FONT_BIG,    /* fast-scroll letter, lock screen clock */
+    UI_FONT_BIG,    /* fast-scroll letter, option-select titles */
     UI_FONT_COUNT
 };
 
 /* Loads the fonts once, at the end of boot; safe to call again. Missing
  * fonts fall back to the system font, as does ui_font() before this. */
 void ui_font_init(void);
+/* Re-pins FONT_UI to the currently selected font family (call after the
+ * newui_font setting changes) */
+void ui_font_apply(void);
 /* Rockbox font id for one of the UI fonts */
 int ui_font(enum ui_font f);
 /* FONT_UI as the theme's actual UI font id; other ids unchanged */
