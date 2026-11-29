@@ -163,7 +163,7 @@ v0.0.3), and uploads it to the tag's release, creating the release if the tag
 has none. **Each tag has its own notes
 file**, `docs/releases/<tag>.md`, which becomes that release's description;
 `docs/RELEASE_NOTES.md` indexes them. Write the notes before the tag (the
-workflow checks out the tag). The next release is **v0.0.4**. The splash prints two
+workflow checks out the tag). The next release is **v0.0.5**. The splash prints two
 versions: the Rockbox build revision (`RBVERSION`) and, in grey, the repository
 tag as `Tiny5 UI: vX.Y.Z`. `tools/version.sh --release` resolves the tag (HEAD's
 tag, or the release the RELEASE_NOTES table says is next) and `genversion.sh`
@@ -231,7 +231,9 @@ how it differs from the original plan — is in `docs/ui/PLAN.md`.
      (`/.rockbox/ui/thumbs`, 48 px for list rows = `UI_THUMB`, 150 px for
      Cover Flow = `UI_COVER`, or a one-byte "no art" marker holding
      `NOART_VERSION`), with a RAM cache of 24 thumbs and 16 covers
-     (`apps/ui/ui_thumb.c`). `NOART_VERSION` is bumped whenever the
+     (`apps/ui/ui_thumb.c`). The folder is renamed from the older
+     `.rockbox/newui` on first use (`ui_data_dir()`), so an existing cache is
+     kept. `NOART_VERSION` is bumped whenever the
      decoders learn to read more covers, so the ones they could not read are
      tried again. Background cover building pauses when the screen is off or
      music is playing.
