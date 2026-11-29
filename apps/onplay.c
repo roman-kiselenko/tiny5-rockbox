@@ -60,7 +60,7 @@
 #include "misc.h"
 #include "language.h"
 #include "string-extra.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 static int onplay_result = ONPLAY_OK;
 static bool in_queue_submenu = false;

@@ -31,7 +31,7 @@
 #include "language.h"
 #include "statusbar.h"
 #include "appevents.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 /* The new UI has one layout: the status bar (UI_STATUS_H) on top and the
  * screen's area below it. A screen can hide the bar and take the whole

@@ -37,7 +37,7 @@
 #include "viewport.h"
 #include "statusbar.h" /* statusbar_vals enum*/
 #include "rbunicode.h"
-#include "newui/ui.h"  /* new UI font selection */
+#include "ui/ui.h"  /* new UI font selection */
 
 static int selectivebacklight_callback(int action,
                                        const struct menu_item_ex *this_item,
@@ -369,14 +369,14 @@ MENUITEM_SETTING(codepage_setting, &global_settings.default_codepage, codepage_c
 
 /* Re-applies the new UI font when the user changes it in the menu, so the
  * screens that resolved FONT_UI keep the newly chosen face */
-static int newui_font_callback(int action,
+static int ui_font_callback(int action,
                                const struct menu_item_ex *this_item,
                                struct gui_synclist *this_list)
 {
     (void)this_item;
     (void)this_list;
     static int old_font;
-    int new_font = global_settings.newui_font;
+    int new_font = global_settings.ui_font;
     switch (action)
     {
         case ACTION_ENTER_MENUITEM:
@@ -390,16 +390,16 @@ static int newui_font_callback(int action,
     return action;
 }
 
-/* new UI: look */
-MENUITEM_SETTING(newui_theme, &global_settings.newui_theme, NULL);
-MENUITEM_SETTING(newui_style, &global_settings.newui_style, NULL);
-MENUITEM_SETTING(newui_font, &global_settings.newui_font, newui_font_callback);
-MENUITEM_SETTING(newui_clock, &global_settings.newui_clock, NULL);
+/* The UI's look */
+MENUITEM_SETTING(theme_item, &global_settings.ui_theme, NULL);
+MENUITEM_SETTING(style_item, &global_settings.ui_style, NULL);
+MENUITEM_SETTING(font_item, &global_settings.ui_font, ui_font_callback);
+MENUITEM_SETTING(clock_item, &global_settings.ui_clock, NULL);
 
 MAKE_MENU(display_menu, ID2P(LANG_DISPLAY),
             NULL, Icon_Display_menu,
-            &newui_theme, &newui_style, &newui_font,
-            &newui_clock,
+            &theme_item, &style_item, &font_item,
+            &clock_item,
             &lcd_settings,
             &scroll_settings_menu,
             &peak_meter_menu,

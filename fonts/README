@@ -43,7 +43,7 @@ Fonts put here need to follow a few rules:
 The fonts this tree uses
 ------------------------
 
-`fonts/newui/` holds the face the UI draws with, committed as `.fnt` so a build
+`fonts/ui/` holds the face the UI draws with, committed as `.fnt` so a build
 needs no conversion:
 
 | file | what it is | source |
@@ -52,5 +52,5 @@ needs no conversion:
 
 The `.fnt` comes from its `.bdf` through `tools/convbdf`.
 
-The Noto CJK faces are not here; `fonts/newui/mkfonts.sh` plus `tools/convttf`
+The Noto CJK faces are not here; `fonts/ui/mkfonts.sh` plus `tools/convttf`
 generates them if a Chinese/Japanese/Korean build is ever wanted.

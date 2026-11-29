@@ -31,7 +31,7 @@
 #include "splash.h"
 #include "backlight.h"
 #include "font.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 /* The new UI's question panel (PLAN.md §4.8): over the dimmed screen, an
  * optional title, the question, and Yes / No as a two-row list. The wheel

@@ -333,9 +333,9 @@ sub buildzip {
     # .fnt), plus the Noto Sans CJK faces if mkfonts.sh has generated them
     # for a CJK build
     glob_mkdir("$temp_dir/fonts");
-    glob_copy("$ROOT/fonts/newui/*.fnt", "$temp_dir/fonts/");
-    if (glob("$ROOT/fonts/newui/newui-*.fnt")) {
-        copy("$ROOT/fonts/newui/LICENSE-NotoSansCJK.txt",
+    glob_copy("$ROOT/fonts/ui/*.fnt", "$temp_dir/fonts/");
+    if (glob("$ROOT/fonts/ui/ui-*.fnt")) {
+        copy("$ROOT/fonts/ui/LICENSE-NotoSansCJK.txt",
              "$temp_dir/fonts/LICENSE-NotoSansCJK.txt");
     }
 

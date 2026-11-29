@@ -39,7 +39,7 @@
 #include "menu.h"
 #include "usb.h"
 #include "wifi.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 #ifdef HAVE_BLUETOOTH
 #include "bluetooth/bluetooth.h"
 #endif

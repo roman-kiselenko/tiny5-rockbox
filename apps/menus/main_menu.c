@@ -46,7 +46,7 @@
 #include "time.h"
 #include "wps.h"
 #include "disk.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 static const struct browse_folder_info config = {ROCKBOX_DIR, SHOW_CFG};
 static int show_info(void);
@@ -445,10 +445,10 @@ MENUITEM_FUNCTION(debug_menu_item, 0, ID2P(LANG_DEBUG),
                   debug_menu, NULL, Icon_NOICON);
 
 
-MENUITEM_FUNCTION(battery_usage_item, 0, ID2P(LANG_NEWUI_VIEW_BATTERY_USAGE),
+MENUITEM_FUNCTION(battery_usage_item, 0, ID2P(LANG_UI_VIEW_BATTERY_USAGE),
                   ui_battery_usage, NULL, Icon_NOICON);
 
-MENUITEM_FUNCTION(status_item, 0, ID2P(LANG_NEWUI_STATUS),
+MENUITEM_FUNCTION(status_item, 0, ID2P(LANG_UI_STATUS),
                   ui_stats, NULL, Icon_NOICON);
 
 MAKE_MENU(info_menu, ID2P(LANG_SYSTEM), 0, Icon_System_menu,

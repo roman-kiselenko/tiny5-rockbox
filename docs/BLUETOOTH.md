@@ -45,4 +45,4 @@ keeps one set of state for all UARTs, so only one UART can be in use at a time.
 Firmware text +425 KB. Tested on an H2 (hw4): Bluetooth audio works, and the
 controller's sleep mode is enabled (BT_WAKE asserted only while sending), with
 the DAC and headphone amp switched off while playing over Bluetooth — see
-[newui/POWER.md](newui/POWER.md).
+[ui/POWER.md](ui/POWER.md).

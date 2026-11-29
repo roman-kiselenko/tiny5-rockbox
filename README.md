@@ -29,7 +29,7 @@ Kode Mono (215 KB).
 
 ## Features
 
-- **A UI drawn in C** (`apps/newui/`): Home, Now Playing, Cover Flow, the file
+- **A UI drawn in C** (`apps/ui/`): Home, Now Playing, Cover Flow, the file
   and database browsers, playlists, the settings menus, the System screens, the
   lock screen, pop-ups, the on-screen keyboard, the status bar and the boot
   animation. Text-first, one monospace face at a time, 16 px rows, a status bar
@@ -38,7 +38,7 @@ Kode Mono (215 KB).
   skin/theme engine and WPS files are gone. → [docs/INTERFACE.md](docs/INTERFACE.md)
 - **Cover Flow and album art.** Covers in a row with the centre one facing you;
   art rows in every list. JPEGs are decoded once and kept as pre-scaled
-  thumbnails in `.rockbox/newui/thumbs` with a small RAM cache, because
+  thumbnails in `.rockbox/ui/thumbs` with a small RAM cache, because
   decoding on the fly is too slow on the X1000.
 - **Eight themes** — Dark, Light, Nord, Gotham, Rose Pine, Tokyo Night, One
   Light and GitHub Light — same layout, different palette; Classic or Minimal
@@ -52,7 +52,7 @@ Kode Mono (215 KB).
   the end of a frame on an interrupt instead of polling, the Bluetooth
   controller sleeps between packets, and the DAC and headphone amp are off when
   playing over Bluetooth. Battery use is logged and charted in
-  System › View Battery Usage. → [docs/newui/POWER.md](docs/newui/POWER.md)
+  System › View Battery Usage. → [docs/ui/POWER.md](docs/ui/POWER.md)
 - **Charge limiting.** Settings › General › System › Battery › **Charge limit**
   stops charging at **80, 85, 90 or 95%**; **100%** is the default and charges as
   usual. The power chip's charge current is set to 0 mA when the cell reaches
@@ -68,7 +68,7 @@ Kode Mono (215 KB).
   interface: **Tiny5 Mono** (9 px, the default — it carries the play, pause,
   stop, lock and Bluetooth glyphs, and Latin, Greek, Cyrillic and IPA) or
   **Kode Mono** (14 px, Latin only). CJK is deferred, not dropped —
-  `fonts/newui/mkfonts.sh` is
+  `fonts/ui/mkfonts.sh` is
   kept as the seed for a Chinese/Japanese/Korean build. → [docs/INTERFACE.md](docs/INTERFACE.md)
 
 ## Screenshots
@@ -119,8 +119,8 @@ Documentation:
 | [docs/README](docs/README) | build and install, step by step |
 | [docs/DEVELOPING.md](docs/DEVELOPING.md) | build types, simulator testing, the commit gate, releases and CI |
 | [docs/INTERFACE.md](docs/INTERFACE.md) | the screens, the controls, fonts and languages |
-| [docs/newui/PLAN.md](docs/newui/PLAN.md) | the UI as designed and built: grid, colours, rows, motion, every screen |
-| [docs/newui/POWER.md](docs/newui/POWER.md) | the battery review, measurements and what is left |
+| [docs/ui/PLAN.md](docs/ui/PLAN.md) | the UI as designed and built: grid, colours, rows, motion, every screen |
+| [docs/ui/POWER.md](docs/ui/POWER.md) | the battery review, measurements and what is left |
 | [docs/BLUETOOTH.md](docs/BLUETOOTH.md) | Bluetooth: the stack, the driver, settings, cost |
 | [docs/CUT-DOWN.md](docs/CUT-DOWN.md) | what was removed from upstream and why it stays out |
 | [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) | the release notes — one file per tag in `docs/releases/` |

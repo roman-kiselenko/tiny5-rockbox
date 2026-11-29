@@ -57,7 +57,7 @@
 #include "option_select.h"
 #include "playlist_viewer.h"
 #include "wps.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 #ifdef USB_ENABLE_AUDIO
 #include "usbstack/usb_audio.h"
@@ -71,7 +71,7 @@
 #define SCRUB_IDLE      (HZ * 3)        /* scrubbing seeks after this */
 
 static struct wps_state wps_state;
-/* the new UI's Now Playing (apps/newui/scr_np.c) must redraw everything */
+/* the new UI's Now Playing (apps/ui/scr_np.c) must redraw everything */
 static volatile bool np_full_update = true;
 
 /* initial setup of wps_data  */

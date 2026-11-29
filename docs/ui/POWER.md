@@ -23,7 +23,7 @@ Status: **in progress.** Written 2026-10-19 from a review of the
 | # | Problem | Where | Impact |
 |---|---|---|---|
 | 1 | The CPU always runs at 1008 MHz; frequency scaling is not enabled for this target. Decoding music needs roughly 10-20% of that. | `firmware/export/config/erosqnative.h` (no `HAVE_ADJUSTABLE_CPU_FREQ`), `firmware/target/mips/ingenic_x1000/clk-x1000.c` | High |
-| 2 | Cover Flow's background cover building (JPEG decode + SD reads) also continues with the screen off. | `apps/newui/scr_coverflow.c` | Medium |
+| 2 | Cover Flow's background cover building (JPEG decode + SD reads) also continues with the screen off. | `apps/ui/scr_coverflow.c` | Medium |
 | 3 | Every screen update busy-waits for the panel's frame (up to ~16 ms of the CPU spinning flat out) instead of sleeping. The driver says `// TODO: This may need a yield?`. | `lcd_wait()` in `firmware/target/mips/ingenic_x1000/lcd-x1000.c` | Medium during animation (Cover Flow, scrolling) |
 | 4 | The SD controller is never idled: `storage_sleep()` / `storage_sleepnow()` are empty for SD (`//sd_sleepnow()`). Its clock runs between buffer refills. | `firmware/storage.c`, `firmware/target/mips/ingenic_x1000/msc-x1000.c` | Low-medium, all the time |
 | 5 | Bluetooth is not put into a low-power state (sniff mode) when on but paused or idle; only the 32 kHz sleep clock is set. | `apps/bluetooth/bluetooth.c`, `hci-erosqnative.c` | Medium when Bluetooth is on |

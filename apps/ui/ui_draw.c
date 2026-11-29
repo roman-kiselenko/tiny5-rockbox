@@ -26,9 +26,12 @@
 #include <string.h>
 #include <stdlib.h>
 #include "system.h"
+#include "dir.h"
+#include "file.h"
 #include "lcd.h"
 #include "font.h"
 #include "metadata.h"
+#include "rbpaths.h"
 #include "string-extra.h"
 #include "ui.h"
 
@@ -352,4 +355,22 @@ void ui_drill(int x_right, int y, int h, unsigned color)
 {
     ui_text_vcenter(x_right - UI_CELL_W, y, h, ui_font(UI_FONT_ROW), color,
                     UI_G_DRILL, 0, -1);
+}
+
+/* The UI's folder on the card, created when first needed. Builds before the
+ * rename kept the cover cache and the battery log in /.rockbox/newui: it is
+ * renamed, not rebuilt, so neither is lost on an update. */
+void ui_data_dir(void)
+{
+    static bool ready;
+    if (ready)
+        return;
+    ready = true;
+
+    if (dir_exists(UI_DATA_DIR))
+        return;
+    if (dir_exists(ROCKBOX_DIR "/newui") &&
+        rename(ROCKBOX_DIR "/newui", UI_DATA_DIR) == 0)
+        return;
+    mkdir(UI_DATA_DIR);
 }

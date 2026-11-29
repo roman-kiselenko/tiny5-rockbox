@@ -16,7 +16,7 @@
 #    shapes, Hangul). The UI used these before Tiny5 and they are not
 #    committed any more: this part is the seed for a future
 #    Chinese/Japanese/Korean build. Run it, then point the UI_FONT_* slots in
-#    apps/newui/ui_font.c at the newui-*.fnt it writes (buildzip installs
+#    apps/ui/ui_font.c at the ui-*.fnt it writes (buildzip installs
 #    every .fnt in this directory). Needs tools/convttf (make -C tools
 #    convttf, requires libfreetype-dev) and the Noto CJK fonts: the
 #    Ubuntu/Debian package fonts-noto-cjk, or NOTO=<dir> with
@@ -46,9 +46,9 @@ fi
 
 C="../../tools/convttf -t 0 -TA 10 -TD 20 -e 0x2E3A -e 0x2E3B"
 # text: everything the font has in the Basic Multilingual Plane
-$C -p 14 -s 32 -l 65535 -o newui-14.fnt     $NOTO/NotoSansCJK-Regular.ttc  # small: times, counts
-$C -p 18 -s 32 -l 65535 -o newui-18.fnt     $NOTO/NotoSansCJK-Regular.ttc  # secondary: artist, values
-$C -p 20 -s 32 -l 65535 -o newui-20bold.fnt $NOTO/NotoSansCJK-Bold.ttc     # rows, the UI font
-$C -p 22 -s 32 -l 65535 -o newui-22bold.fnt $NOTO/NotoSansCJK-Bold.ttc     # titles
+$C -p 14 -s 32 -l 65535 -o ui-14.fnt     $NOTO/NotoSansCJK-Regular.ttc  # small: times, counts
+$C -p 18 -s 32 -l 65535 -o ui-18.fnt     $NOTO/NotoSansCJK-Regular.ttc  # secondary: artist, values
+$C -p 20 -s 32 -l 65535 -o ui-20bold.fnt $NOTO/NotoSansCJK-Bold.ttc     # rows, the UI font
+$C -p 22 -s 32 -l 65535 -o ui-22bold.fnt $NOTO/NotoSansCJK-Bold.ttc     # titles
 # big letter / numbers: ASCII only, which needs less room than Han
-$C -TA 25 -TD 30 -p 40 -s 32 -l 126 -o newui-40bold.fnt $NOTO/NotoSansCJK-Bold.ttc
+$C -TA 25 -TD 30 -p 40 -s 32 -l 126 -o ui-40bold.fnt $NOTO/NotoSansCJK-Bold.ttc

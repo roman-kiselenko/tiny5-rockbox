@@ -309,7 +309,7 @@ static const char graphic_numeric[] = "graphic,numeric";
 #define MAX_GLYPHS 65540
 
 #ifndef DEFAULT_FONTNAME
-#define DEFAULT_FONTNAME "08-Tiny5Mono" /* Tiny5 Mono, fonts/newui */
+#define DEFAULT_FONTNAME "08-Tiny5Mono" /* Tiny5 Mono, fonts/ui */
 #endif
 #ifndef DEFAULT_FONTNAME
 /* ugly expansion needed */
@@ -335,7 +335,7 @@ static const char graphic_numeric[] = "graphic,numeric";
     #define DEFAULT_VIEWERS_ICONSET "tango_icons_viewers.8x8"
   #endif
 
-/* the new UI's Classic theme (apps/newui/ui.h) */
+/* the new UI's Classic theme (apps/ui/ui.h) */
 #define DEFAULT_THEME_FOREGROUND LCD_RGBPACK(0xff, 0xff, 0xff)
 #define DEFAULT_THEME_BACKGROUND LCD_RGBPACK(0x00, 0x00, 0x00)
 #define DEFAULT_THEME_SELECTOR_START LCD_RGBPACK(0x6e, 0x6e, 0x6e)
@@ -902,22 +902,22 @@ const struct settings_list settings[] = {
         "time format", "24hour,12hour", NULL, 2,
         ID2P(LANG_24_HOUR_CLOCK), ID2P(LANG_12_HOUR_CLOCK)),
     OFFON_SETTING(0,show_icons, LANG_SHOW_ICONS ,true,"show icons", NULL),
-    CHOICE_SETTING(0, newui_theme, LANG_NEWUI_THEME, 0, "theme",
+    CHOICE_SETTING(0, ui_theme, LANG_UI_THEME, 0, "theme",
                    "dark,light,nord,gotham,rose-pine,tokyo-night,one-light,"
                    "github-light", NULL, 8,
-                   ID2P(LANG_NEWUI_THEME_DARK), ID2P(LANG_NEWUI_THEME_LIGHT),
-                   ID2P(LANG_NEWUI_THEME_NORD), ID2P(LANG_NEWUI_THEME_GOTHAM),
-                   ID2P(LANG_NEWUI_THEME_ROSE_PINE),
-                   ID2P(LANG_NEWUI_THEME_TOKYO_NIGHT),
-                   ID2P(LANG_NEWUI_THEME_ONE_LIGHT),
-                   ID2P(LANG_NEWUI_THEME_GITHUB_LIGHT)),
-    CHOICE_SETTING(0, newui_style, LANG_NEWUI_STYLE, 0, "selection style",
+                   ID2P(LANG_UI_THEME_DARK), ID2P(LANG_UI_THEME_LIGHT),
+                   ID2P(LANG_UI_THEME_NORD), ID2P(LANG_UI_THEME_GOTHAM),
+                   ID2P(LANG_UI_THEME_ROSE_PINE),
+                   ID2P(LANG_UI_THEME_TOKYO_NIGHT),
+                   ID2P(LANG_UI_THEME_ONE_LIGHT),
+                   ID2P(LANG_UI_THEME_GITHUB_LIGHT)),
+    CHOICE_SETTING(0, ui_style, LANG_UI_STYLE, 0, "selection style",
                    "classic,minimal", NULL, 2,
-                   ID2P(LANG_NEWUI_STYLE_CLASSIC), ID2P(LANG_NEWUI_STYLE_MINIMAL)),
-    CHOICE_SETTING(0, newui_font, LANG_NEWUI_FONT, 0, "font",
+                   ID2P(LANG_UI_STYLE_CLASSIC), ID2P(LANG_UI_STYLE_MINIMAL)),
+    CHOICE_SETTING(0, ui_font, LANG_UI_FONT, 0, "font",
                    "tiny5,kodemono", NULL, 2,
-                   ID2P(LANG_NEWUI_FONT_TINY5), ID2P(LANG_NEWUI_FONT_KODEMONO)),
-    OFFON_SETTING(0, newui_clock, LANG_NEWUI_CLOCK, true, "status bar clock", NULL),
+                   ID2P(LANG_UI_FONT_TINY5), ID2P(LANG_UI_FONT_KODEMONO)),
+    OFFON_SETTING(0, ui_clock, LANG_UI_CLOCK, true, "status bar clock", NULL),
     /* system */
     INT_SETTING(F_TIME_SETTING, poweroff, LANG_POWEROFF_IDLE, 10,
                 "idle poweroff", UNIT_MIN, 0,60,1,

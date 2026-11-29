@@ -31,7 +31,7 @@
 #include "button.h"
 #include "action.h"
 #include "statusbar.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 #include "kernel.h"
 #include "core_alloc.h"
 

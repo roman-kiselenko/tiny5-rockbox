@@ -111,11 +111,11 @@ static void draw(struct viewport *vp)
     char val[96], a[32], b[32];
     int y = 4;
 
-    ui_status_title(str(LANG_NEWUI_STATUS));
+    ui_status_title(str(LANG_UI_STATUS));
     ui_fill_rect(0, 0, vp->width, vp->height, UI_COL_BG);
 
     ui_text_vcenter(UI_MARGIN, y, ST_LINE_H, title, UI_COL_TEXT,
-                    str(LANG_NEWUI_STATUS), 0, -1);
+                    str(LANG_UI_STATUS), 0, -1);
     y += ST_LINE_H + 6;
 
     /* CPU: the load as a bar, the number at the right */

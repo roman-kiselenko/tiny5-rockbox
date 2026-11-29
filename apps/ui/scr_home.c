@@ -69,8 +69,8 @@ struct home_item {
 
 static const struct home_item items[HOME_COUNT] = {
     [HOME_NOW_PLAYING] = { LANG_NOW_PLAYING,  GO_TO_WPS },
-    [HOME_MUSIC]       = { LANG_NEWUI_MUSIC,  GO_TO_DBBROWSER },
-    [HOME_COVERFLOW]   = { LANG_NEWUI_COVERFLOW, -1 },
+    [HOME_MUSIC]       = { LANG_UI_MUSIC,  GO_TO_DBBROWSER },
+    [HOME_COVERFLOW]   = { LANG_UI_COVERFLOW, -1 },
     [HOME_FILES]       = { LANG_DIR_BROWSER,  GO_TO_FILEBROWSER },
     [HOME_PLAYLISTS]   = { LANG_PLAYLISTS,    GO_TO_PLAYLISTS_SCREEN },
 #ifdef HAVE_BLUETOOTH
@@ -200,10 +200,10 @@ static void db_readout(char *text, size_t len)
     {
         int step = stat->commit_step, max = tagcache_get_max_commit_step();
         if (step > 0 && max > step)
-            snprintf(text, len, "%s [%d/%d]", str(LANG_NEWUI_DB_UNREADY),
+            snprintf(text, len, "%s [%d/%d]", str(LANG_UI_DB_UNREADY),
                      step, max);
         else
-            snprintf(text, len, "%s", str(LANG_NEWUI_DB_UNREADY));
+            snprintf(text, len, "%s", str(LANG_UI_DB_UNREADY));
         return;
     }
 
@@ -215,13 +215,13 @@ static void db_readout(char *text, size_t len)
         db_scan(stat);
 
     if (db_tracks <= 0)
-        snprintf(text, len, "%s", str(LANG_NEWUI_DB_EMPTY));
+        snprintf(text, len, "%s", str(LANG_UI_DB_EMPTY));
     else
     {
         fmt_hours(time, sizeof time, db_total_ms);
         snprintf(text, len,
-                 db_tracks == 1 ? str(LANG_NEWUI_DB_ONE)
-                                : str(LANG_NEWUI_DB_TOTAL),
+                 db_tracks == 1 ? str(LANG_UI_DB_ONE)
+                                : str(LANG_UI_DB_TOTAL),
                  db_tracks, time);
     }
 }
@@ -292,7 +292,7 @@ int ui_home(int *selected)
 
     viewport_set_defaults(&vp, SCREEN_MAIN);
     ui_status_width(LCD_WIDTH);
-    ui_status_title(str(LANG_NEWUI_HOME_TITLE));
+    ui_status_title(str(LANG_UI_HOME_TITLE));
 
     while (true)
     {
@@ -348,7 +348,7 @@ int ui_home(int *selected)
                     }
                     ui_transition(-1);
                     ui_status_width(LCD_WIDTH);
-                    ui_status_title(str(LANG_NEWUI_HOME_TITLE));
+                    ui_status_title(str(LANG_UI_HOME_TITLE));
                     redraw = true;
                     break;
                 }
@@ -362,7 +362,7 @@ int ui_home(int *selected)
                     }
                     ui_transition(-1);
                     ui_status_width(LCD_WIDTH);
-                    ui_status_title(str(LANG_NEWUI_HOME_TITLE));
+                    ui_status_title(str(LANG_UI_HOME_TITLE));
                     redraw = true;
                     break;
                 }

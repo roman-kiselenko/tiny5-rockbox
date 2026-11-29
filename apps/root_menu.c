@@ -25,7 +25,7 @@
 #include "appevents.h"
 #include "menu.h"
 #include "root_menu.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 #include "lang.h"
 #include "settings.h"
 #include "screens.h"

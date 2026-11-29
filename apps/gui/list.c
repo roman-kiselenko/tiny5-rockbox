@@ -37,7 +37,7 @@
 #include "misc.h"
 #include "talk.h"
 #include "viewport.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 #include "appevents.h"
 
 /* The minimum number of pending button events in queue before starting

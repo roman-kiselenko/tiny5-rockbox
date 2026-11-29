@@ -99,8 +99,8 @@ static const char *item_label(int set, int i, char *buf)
     char c = item_char(set, i, &sp);
     switch (sp)
     {
-        case ITEM_DONE:   return str(LANG_NEWUI_KBD_DONE);
-        case ITEM_SPACE:  return str(LANG_NEWUI_KBD_SPACE);
+        case ITEM_DONE:   return str(LANG_UI_KBD_DONE);
+        case ITEM_SPACE:  return str(LANG_UI_KBD_SPACE);
         case ITEM_DELETE: return str(LANG_DELETE);
     }
     buf[0] = c;
@@ -174,7 +174,7 @@ static void draw(struct viewport *vp, const char *text, int editpos, int set)
     }
 
     ui_text(UI_MARGIN, vp->height - font_get(small)->height - 6, small,
-            UI_COL_MUTED, str(LANG_NEWUI_KBD_HINT), fw, 0);
+            UI_COL_MUTED, str(LANG_UI_KBD_HINT), fw, 0);
     lcd_update_viewport();
     lcd_set_viewport(last);
 }

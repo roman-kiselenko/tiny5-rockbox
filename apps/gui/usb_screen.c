@@ -37,7 +37,7 @@
 #include "playlist.h"
 #include "misc.h"
 #include "screen_access.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 /* The new UI's USB screen (PLAN.md §4.8): a USB symbol, "Connected" and
  * a reminder to eject; with HID on, the keypad mode at the bottom (the
@@ -79,9 +79,9 @@ static void draw_usb_screen(struct viewport *vp)
     ui_fill_rect(0, 0, vp->width, vp->height, UI_COL_BG);
     draw_usb_symbol(cx, 22);
     ui_text(UI_MARGIN, 112, title, UI_COL_TEXT,
-            str(LANG_NEWUI_USB_CONNECTED), w, 0);
+            str(LANG_UI_USB_CONNECTED), w, 0);
     ui_text(UI_MARGIN, 112 + font_get(title)->height + 4, small, UI_COL_TEXT2,
-            str(LANG_NEWUI_USB_EJECT), w, 0);
+            str(LANG_UI_USB_EJECT), w, 0);
 #ifdef USB_ENABLE_HID
     if (global_settings.usb_hid)
         ui_text(UI_MARGIN, vp->height - font_get(small)->height - 6, small,
@@ -95,8 +95,8 @@ static void draw_usb_screen(struct viewport *vp)
 static void cache_strings(void)
 {
     const int title = ui_font(UI_FONT_TITLE), small = ui_font(UI_FONT_SMALL);
-    ui_text_width(title, str(LANG_NEWUI_USB_CONNECTED));
-    ui_text_width(small, str(LANG_NEWUI_USB_EJECT));
+    ui_text_width(title, str(LANG_UI_USB_CONNECTED));
+    ui_text_width(small, str(LANG_UI_USB_EJECT));
 #ifdef USB_ENABLE_HID
     int i = 0, langid = LANG_USB_KEYPAD_MODE;
     while (langid >= 0)

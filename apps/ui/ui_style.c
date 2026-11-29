@@ -238,7 +238,7 @@ static const unsigned themes[UI_THEME_COUNT][UI_C_COUNT] = {
 
 int ui_theme(void)
 {
-    int t = global_settings.newui_theme;
+    int t = global_settings.ui_theme;
     return (t >= 0 && t < UI_THEME_COUNT) ? t : UI_THEME_DARK;
 }
 
@@ -261,7 +261,7 @@ unsigned ui_accent(void)
 
 bool ui_minimal(void)
 {
-    return global_settings.newui_style == 1;
+    return global_settings.ui_style == 1;
 }
 
 unsigned ui_sel_bg(void)

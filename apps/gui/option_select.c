@@ -35,7 +35,7 @@
 #include "menu.h"
 #include "font.h"
 #include "viewport.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 /* HASFLAG compares value to flags returns true if set, false otherwise */
 #define HASFLAG(settings_list, flag) ((settings_list->flags & (flag)) == (flag))

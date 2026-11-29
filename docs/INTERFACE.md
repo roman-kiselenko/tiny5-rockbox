@@ -2,9 +2,9 @@
 
 A summary of what is on screen and how it is driven. The design in full — the
 grid, colours, fonts, rows, motion and every screen — is in
-[newui/PLAN.md](newui/PLAN.md).
+[ui/PLAN.md](ui/PLAN.md).
 
-Everything on screen is drawn by hand in C (`apps/newui/`): Home, Now Playing,
+Everything on screen is drawn by hand in C (`apps/ui/`): Home, Now Playing,
 Cover Flow, the file and database browsers, playlists, the settings menus, the
 System screens, the lock screen, pop-ups, the on-screen keyboard, the USB
 screen, the status bar and the boot animation. It is a text-first layout in one
@@ -30,7 +30,7 @@ the way a terminal does it.
   you browse.
 - **Album art in lists**: rows with covers are two lines (name plus artist or
   album). Covers are decoded once and kept as pre-scaled thumbnails in
-  `.rockbox/newui/thumbs`, with a small RAM cache — JPEG decoding on the fly is
+  `.rockbox/ui/thumbs`, with a small RAM cache — JPEG decoding on the fly is
   too slow on the X1000. Where an album has no cover, the row and Cover Flow
   show the Rockbox clef on a recessed square.
 - **Now Playing**: the cover centred at the top, the track as text (title,
@@ -82,14 +82,14 @@ glyph height changes, so switching a face reflows nothing. (The v1.1 build of th
 base repo still draws everything in Noto Sans CJK, the UI font before the switch
 to Tiny5.)
 
-The faces are committed as `.fnt` — `fonts/newui/08-Tiny5Mono.fnt`, converted
-from `08-Tiny5Mono.bdf` with `convbdf`, and `fonts/newui/14-KodeMono-Regular.fnt`,
+The faces are committed as `.fnt` — `fonts/ui/08-Tiny5Mono.fnt`, converted
+from `08-Tiny5Mono.bdf` with `convbdf`, and `fonts/ui/14-KodeMono-Regular.fnt`,
 converted from `fonts/KodeMono-Regular.ttf` with `convttf` — so a normal build
 needs no FreeType.
 
 **CJK is not supported yet.** The Noto Sans CJK JP faces (14/18/20/22/40 px,
 SIL OFL 1.1) from an earlier iteration of the UI are no longer in the tree —
-they were 27 MB on the card and nothing used them. `fonts/newui/mkfonts.sh`
+they were 27 MB on the card and nothing used them. `fonts/ui/mkfonts.sh`
 still generates them from Noto Sans CJK with `tools/convttf` (needs
 libfreetype-dev) as the starting point for a Chinese/Japanese/Korean build.
 Fonts accepted in this tree follow the rules in [fonts/README](../fonts/README).

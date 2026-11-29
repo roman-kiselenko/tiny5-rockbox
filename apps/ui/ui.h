@@ -18,15 +18,16 @@
  *
  ****************************************************************************/
 
-/* The new code-drawn UI (see docs/newui/PLAN.md). */
+/* The code-drawn UI (see docs/ui/PLAN.md). */
 
-#ifndef NEWUI_UI_H
-#define NEWUI_UI_H
+#ifndef UI_H
+#define UI_H
 
 #include <stdbool.h>
 #include <stdint.h>
 #include "lcd.h"
 #include "metadata.h"   /* struct mp3entry, the codec names */
+#include "rbpaths.h"    /* ROCKBOX_DIR, the UI's folder on the card */
 
 /* --- design tokens (PLAN.md §2) ---
  * Sized for Tiny5 Mono: 9 px tall, 7 px ascent, 5 px cap height. PLAN.md
@@ -143,7 +144,7 @@ enum ui_font {
  * fonts fall back to the system font, as does ui_font() before this. */
 void ui_font_init(void);
 /* Re-pins FONT_UI to the currently selected font family (call after the
- * newui_font setting changes) */
+ * ui_font setting changes) */
 void ui_font_apply(void);
 /* Rockbox font id for one of the UI fonts */
 int ui_font(enum ui_font f);
@@ -202,13 +203,6 @@ int ui_text_y(int font, int y, int h);
 /* Same, vertically centred in the band [y, y + h) */
 int ui_text_vcenter(int x, int y, int h, int font, unsigned color,
                     const char *text, int max_w, int align);
-
-/* --- readout lines of the playing track --- */
-#define UI_SEP " \xc2\xb7 "  /* between the parts of a readout line */
-/* "FLAC \xc2\xb7 921 kbps \xc2\xb7 44.1 kHz": the codec, then bitrate and
- * sample rate when the codec reports them. Returns the length written, 0
- * when nothing is known. */
-int ui_file_line(const struct mp3entry *id3, char *buf, int size);
 
 /* --- pop-ups (ui_popup.c) --- */
 
@@ -270,11 +264,19 @@ int ui_battery_usage(void);
 /* System > System Status: CPU, memory, storage and IO. Returns 1 for USB. */
 int ui_stats(void);
 
+/* --- the UI's data on the card (ui_draw.c) --- */
+
+/* Where the cover cache and the battery log live. Builds before this rename
+ * used /.rockbox/newui; ui_data_dir() renames that folder the first time it
+ * is seen, so neither has to be rebuilt. */
+#define UI_DATA_DIR ROCKBOX_DIR "/ui"
+void ui_data_dir(void);
+
 /* --- thumbnails (ui_thumb.c) --- */
 
 #define UI_THUMB UI_ART_ROW_H /* cover size in list rows: the whole row */
 /* The cover of the album of track_path at UI_THUMB size, or NULL. Cached in
- * RAM and in /.rockbox/newui/thumbs, so each album is decoded once. */
+ * RAM and in UI_DATA_DIR "/thumbs", so each album is decoded once. */
 const fb_data *ui_thumb_get(const char *track_path);
 
 #define UI_COVER 150 /* Cover Flow's cover size */
@@ -371,4 +373,4 @@ uint32_t ui_time_us(void);
  * Returns true if USB was connected. */
 bool ui_gallery(void);
 
-#endif /* NEWUI_UI_H */
+#endif /* UI_H */

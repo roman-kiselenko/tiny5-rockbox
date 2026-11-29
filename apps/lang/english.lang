@@ -17501,7 +17501,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_MUSIC
+  id: LANG_UI_MUSIC
   desc: new UI: Home entry that opens the music library (database)
   user: core
   <source>
@@ -17515,7 +17515,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_DB_TOTAL
+  id: LANG_UI_DB_TOTAL
   desc: new UI: Home's bottom line, the size of the music database
   user: core
   <source>
@@ -17529,7 +17529,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_DB_ONE
+  id: LANG_UI_DB_ONE
   desc: new UI: Home's bottom line, the music database with one track
   user: core
   <source>
@@ -17543,7 +17543,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_DB_UNREADY
+  id: LANG_UI_DB_UNREADY
   desc: new UI: Home's bottom line while the database is still being built
   user: core
   <source>
@@ -17557,7 +17557,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_DB_EMPTY
+  id: LANG_UI_DB_EMPTY
   desc: new UI: Home's bottom line when the database holds nothing
   user: core
   <source>
@@ -17571,7 +17571,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_COVERFLOW
+  id: LANG_UI_COVERFLOW
   desc: new UI: Home entry that opens Cover Flow (albums as covers)
   user: core
   <source>
@@ -17585,7 +17585,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_USB_CONNECTED
+  id: LANG_UI_USB_CONNECTED
   desc: new UI: USB screen, the player is connected to a computer
   user: core
   <source>
@@ -17599,7 +17599,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_USB_EJECT
+  id: LANG_UI_USB_EJECT
   desc: new UI: USB screen, below Connected
   user: core
   <source>
@@ -17613,7 +17613,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_UNLOCK_HINT
+  id: LANG_UI_UNLOCK_HINT
   desc: new UI: lock screen, how to unlock
   user: core
   <source>
@@ -17627,7 +17627,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_KBD_DONE
+  id: LANG_UI_KBD_DONE
   desc: new UI: keyboard item that accepts the text
   user: core
   <source>
@@ -17641,7 +17641,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_KBD_SPACE
+  id: LANG_UI_KBD_SPACE
   desc: new UI: keyboard item that adds a space
   user: core
   <source>
@@ -17655,7 +17655,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_KBD_HINT
+  id: LANG_UI_KBD_HINT
   desc: new UI: keyboard, the keys
   user: core
   <source>
@@ -17669,7 +17669,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_CF_PREPARING
+  id: LANG_UI_CF_PREPARING
   desc: new UI: Cover Flow, progress while finding each album's tracks
   user: core
   <source>
@@ -17683,7 +17683,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_STYLE
+  id: LANG_UI_STYLE
   desc: new UI: Display setting, how the selection is drawn
   user: core
   <source>
@@ -17697,7 +17697,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_STYLE_CLASSIC
+  id: LANG_UI_STYLE_CLASSIC
   desc: new UI: selection style, a bar in the accent colour
   user: core
   <source>
@@ -17711,7 +17711,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_STYLE_MINIMAL
+  id: LANG_UI_STYLE_MINIMAL
   desc: new UI: selection style, a plain band in the theme colour
   user: core
   <source>
@@ -17725,7 +17725,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_FONT
+  id: LANG_UI_FONT
   desc: new UI: Display setting, the UI font
   user: core
   <source>
@@ -17739,7 +17739,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_FONT_TINY5
+  id: LANG_UI_FONT_TINY5
   desc: new UI: font, the 9 px pixel font
   user: core
   <source>
@@ -17753,7 +17753,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_CLOCK
+  id: LANG_UI_CLOCK
   desc: new UI: Display setting, the status bar clock
   user: core
   <source>
@@ -17767,7 +17767,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_BATTERY_PCT
+  id: LANG_UI_BATTERY_PCT
   desc: new UI: Display setting
   user: core
   <source>
@@ -17781,7 +17781,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_HOME_TITLE
+  id: LANG_UI_HOME_TITLE
   desc: new UI: Home's title in the status bar, the player's name
   user: core
   <source>
@@ -17795,7 +17795,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_BATTERY_USAGE
+  id: LANG_UI_BATTERY_USAGE
   desc: new UI: Battery Usage screen title, battery level against running time
   user: core
   <source>
@@ -17809,7 +17809,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_VIEW_BATTERY_USAGE
+  id: LANG_UI_VIEW_BATTERY_USAGE
   desc: new UI: System menu entry for Battery Usage
   user: core
   <source>
@@ -17823,7 +17823,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_STATUS
+  id: LANG_UI_STATUS
   desc: new UI: System menu entry and title of the System Status screen
   user: core
   <source>
@@ -17837,7 +17837,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_SINCE_CHARGE
+  id: LANG_UI_SINCE_CHARGE
   desc: new UI: Battery Usage, label before the running time since the last charge
   user: core
   <source>
@@ -17851,7 +17851,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_BATTERY_LEVEL
+  id: LANG_UI_BATTERY_LEVEL
   desc: new UI: Battery Usage, label before the battery level
   user: core
   <source>
@@ -17865,7 +17865,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_BATTERY_NO_DATA
+  id: LANG_UI_BATTERY_NO_DATA
   desc: new UI: Battery Usage before anything was logged
   user: core
   <source>
@@ -17879,7 +17879,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_THEME
+  id: LANG_UI_THEME
   desc: new UI: Display setting, the UI palette
   user: core
   <source>
@@ -17893,7 +17893,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_THEME_DARK
+  id: LANG_UI_THEME_DARK
   desc: new UI: theme, white on black
   user: core
   <source>
@@ -17907,7 +17907,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_THEME_LIGHT
+  id: LANG_UI_THEME_LIGHT
   desc: new UI: theme, black on white like the iPod
   user: core
   <source>
@@ -17921,7 +17921,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_THEME_NORD
+  id: LANG_UI_THEME_NORD
   desc: new UI: theme, the Nord palette: warm grey on deep blue-black
   user: core
   <source>
@@ -17935,7 +17935,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_THEME_GOTHAM
+  id: LANG_UI_THEME_GOTHAM
   desc: new UI: theme, the Gotham palette: teal on navy
   user: core
   <source>
@@ -17949,7 +17949,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_THEME_ROSE_PINE
+  id: LANG_UI_THEME_ROSE_PINE
   desc: new UI: theme, the Rose Pine palette: pale rose on plum purple
   user: core
   <source>
@@ -17963,7 +17963,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_THEME_TOKYO_NIGHT
+  id: LANG_UI_THEME_TOKYO_NIGHT
   desc: new UI: theme, the Tokyo Night palette: periwinkle on midnight blue
   user: core
   <source>
@@ -17977,7 +17977,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_THEME_ONE_LIGHT
+  id: LANG_UI_THEME_ONE_LIGHT
   desc: new UI: theme, the One Light palette: dark ink on off-white
   user: core
   <source>
@@ -17991,7 +17991,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_THEME_GITHUB_LIGHT
+  id: LANG_UI_THEME_GITHUB_LIGHT
   desc: new UI: theme, the GitHub Light palette: dark text on off-white
   user: core
   <source>
@@ -18019,7 +18019,7 @@
   </voice>
 </phrase>
 <phrase>
-  id: LANG_NEWUI_FONT_KODEMONO
+  id: LANG_UI_FONT_KODEMONO
   desc: new UI: font, Kode Mono Regular
   user: core
   <source>

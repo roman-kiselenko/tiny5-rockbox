@@ -90,21 +90,21 @@ committed Tiny5 face byte for byte:
 
 ```bash
 cc -O2 -o /tmp/convbdf tools/convbdf.c
-/tmp/convbdf -f fonts/newui/08-Tiny5Mono.bdf     # writes 08-Tiny5Mono.fnt
+/tmp/convbdf -f fonts/ui/08-Tiny5Mono.bdf     # writes 08-Tiny5Mono.fnt
 ```
 
 `tools/convttf` reads a TrueType font with FreeType (needs libfreetype-dev) and
 makes the other faces: Kode Mono from `fonts/KodeMono-Regular.ttf`, and the CJK
-faces `fonts/newui/mkfonts.sh` generates when a Chinese/Japanese/Korean build is
+faces `fonts/ui/mkfonts.sh` generates when a Chinese/Japanese/Korean build is
 wanted. Check the result's height with the header — the size field is at offset
 6 of the `.fnt`:
 
 ```bash
-od -A n -t u1 -j 6 -N 2 fonts/newui/14-KodeMono-Regular.fnt | tr -d ' '   # 14
+od -A n -t u1 -j 6 -N 2 fonts/ui/14-KodeMono-Regular.fnt | tr -d ' '   # 14
 ```
 
-Every face in `fonts/newui/` is installed on the card, and the one the UI draws
-with is picked by the `newui_font` setting (`font: tiny5|kodemono` in
+Every face in `fonts/ui/` is installed on the card, and the one the UI draws
+with is picked by the `ui_font` setting (`font: tiny5|kodemono` in
 `config.cfg`). Names follow the glyph height in pixels, per the rules in
 [fonts/README](../fonts/README). A codepoint the selected face does not have
 falls back to the font's default glyph, which is why Tiny5 Mono — the face that
@@ -119,13 +119,13 @@ prints the geometry the tree ships:
 
 ```bash
 python3 tools/svg2poly.py docs/logo/rockbox-clef.svg --paths path24 \
-    > apps/newui/clef_geometry.h
+    > apps/ui/clef_geometry.h
 python3 tools/svg2poly.py docs/logo/rockbox-icon.svg \
-    > apps/newui/logo_geometry.h
+    > apps/ui/logo_geometry.h
 python3 tools/svg2poly.py docs/logo/rockbox-icon.svg --preview 80   # check it
 ```
 
-`apps/newui/ui_mark.c` fills each path even-odd (a ring inside another is a
+`apps/ui/ui_mark.c` fills each path even-odd (a ring inside another is a
 hole), paths in the order the drawing has them, sampling every pixel row on
 four sub-scanlines for anti-aliasing. Regenerating a header is a one-command
 change; no screen code is touched.

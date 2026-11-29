@@ -204,7 +204,7 @@ static void find_tracks(void)
         albums[a].path = pool_add(&used, path);
         albums[a].artist = pool_add(&used, artist);
         found++;
-        splash_progress(found, album_count, "%s", str(LANG_NEWUI_CF_PREPARING));
+        splash_progress(found, album_count, "%s", str(LANG_UI_CF_PREPARING));
     }
     tagcache_search_finish(&tcs);
 }
@@ -764,7 +764,7 @@ int ui_coverflow(void)
         return GO_TO_ROOT;
     }
     make_placeholder();
-    ui_status_title(str(LANG_NEWUI_COVERFLOW));
+    ui_status_title(str(LANG_UI_COVERFLOW));
     fb_data bg = FB_SCALARPACK(UI_COL_BG);
     bg_r = bg >> 11;
     bg_g = (bg >> 5) & 63;

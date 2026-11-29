@@ -95,7 +95,7 @@
 #if defined(HAVE_BLUETOOTH)
 #include "bluetooth/bluetooth.h"
 #endif
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 #define SCREEN_MAX_CHARS (LCD_WIDTH / SYSFONT_WIDTH)
 

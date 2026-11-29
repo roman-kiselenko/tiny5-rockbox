@@ -5,7 +5,7 @@ The plan started on 2026-10-15 as an iPod classic homage — the same 320×240
 panel, Cover Flow, the silver status bar. **We no longer follow the iPod's
 design.** What came out is its own interface: text-first, one monospace font,
 flat bands for selection, drawn shapes instead of bitmaps, and album covers as
-the only images. Where old comments in `apps/newui/` still say "as on the
+the only images. Where old comments in `apps/ui/` still say "as on the
 iPod", they are leftovers from the first draft, not a design rule. The Q2 Pod
 spec was dropped with it.
 
@@ -21,7 +21,7 @@ Deltas from the original plan, in one place:
 | Battery as an icon | Battery as a number, `37%`, red under 20%, `+` while charging |
 | Quick screen | Removed; its button opens Shortcuts |
 | Silver gradient status bar with a hairline | The status bar is the page's own colour: 22 px of the background, only its glyphs differ |
-| CJK text via Noto Sans CJK | Deferred: the faces are no longer installed, only `fonts/newui/mkfonts.sh` remains to make them |
+| CJK text via Noto Sans CJK | Deferred: the faces are no longer installed, only `fonts/ui/mkfonts.sh` remains to make them |
 
 ---
 
@@ -30,7 +30,7 @@ Deltas from the original plan, in one place:
 **The new UI is part of the core, not plugins.** The plugin loader is gone from
 this tree; putting the main screens behind a plugin API boundary would separate
 them from the playback, database, settings and list code they constantly touch.
-New code lives in `apps/newui/`.
+New code lives in `apps/ui/`.
 
 **Existing menus are restyled, not rewritten.** `apps/gui/list.c` and
 `apps/gui/bitmap/list.c` draw every list — the file browser, the database
@@ -39,7 +39,7 @@ Playing, Cover Flow, the System screens and the pop-ups have their own code.
 
 **The theme engine is gone** (phase 8, done): `apps/gui/skin_engine/`,
 `lib/skin_parser/`, `wps/`, backdrops, Theme Settings, CheckWPS. Now Playing's
-*logic* still lives in `apps/gui/wps.c`; its *drawing* is `apps/newui/scr_np.c`.
+*logic* still lives in `apps/gui/wps.c`; its *drawing* is `apps/ui/scr_np.c`.
 Voice (`apps/talk.h`, `apps/voice_thread.h`) is a no-op stub.
 
 **Test aids instead of plugins:**
@@ -146,14 +146,14 @@ all five at its own size; the enum stays so the sizes can diverge later without
 touching the callers. Choosing a face pins it for every screen at once, the
 generic lists, menus and status bar included (`ui_pin_font()` in `ui_font.c`).
 
-The font is installed by `buildzip.pl` from `fonts/newui/`; glyph bitmaps are
+The font is installed by `buildzip.pl` from `fonts/ui/`; glyph bitmaps are
 loaded from the card into the font cache on demand, so the file size costs disk
 space, not RAM. Icons are glyphs, not bitmaps: `⏵ ⏸ ⏹ ⏩ ⏪ ⏺ 🔒`, `BT` for
 Bluetooth, `>` for rows that open something.
 
 CJK (Chinese, Japanese, Korean) is not in the UI yet. The Noto Sans CJK JP
 faces (14/18/20/22/40 px) that the UI used before Tiny5 Mono are no longer
-committed: 27 MB on the card for a script nobody ran. `fonts/newui/mkfonts.sh`
+committed: 27 MB on the card for a script nobody ran. `fonts/ui/mkfonts.sh`
 and `tools/convttf` remain as the starting point for a CJK build.
 
 ### Rows
@@ -281,13 +281,13 @@ perspective texture mapping, a reflection under them, album and artist below.
 - Centre opens the album's songs in a panel growing out of the cover
   (26 px margins, a two-line accent header, 16 px rows with durations);
   picking a song starts the album from it. Back returns to the covers.
-- Covers are decoded once and saved on the card in `.rockbox/newui/thumbs` as
+- Covers are decoded once and saved on the card in `.rockbox/ui/thumbs` as
   raw native pixels: 150 px for Cover Flow, 48 px (`UI_THUMB`) for list rows,
   plus a 1-byte "no art" marker. RAM cache: 24 thumbnails and 16 covers.
 - An album with no cover is marked with the **Rockbox clef**. Its outline comes
   from the logo: `tools/svg2poly.py` flattens `docs/logo/rockbox-clef.svg` to
   polygons (200 points in four rings, normalised into a 1024 box) and commits
-  them as `apps/newui/clef_geometry.h`; `ui_mark.c` fills them even-odd, the
+  them as `apps/ui/clef_geometry.h`; `ui_mark.c` fills them even-odd, the
   glyph taking 75% of the square and centred on its own bounding box, anti-
   aliased by sampling each pixel row on four sub-scanlines, and keeps the
   coverage per size so a list of rows without art redraws cheaply. It replaces
@@ -295,7 +295,7 @@ perspective texture mapping, a reflection under them, album and artist below.
   sits in the edge column when the rows below have covers of their own (the
   album page), and at the text margin when they do not (the context menu).
 - The same rasteriser draws the **boot splash**: `docs/logo/rockbox-icon.svg`
-  becomes `apps/newui/logo_geometry.h` (9 painted paths, 17 rings, 570 points,
+  becomes `apps/ui/logo_geometry.h` (9 painted paths, 17 rings, 570 points,
   each path with its own fill - black, yellow, the grey-blue rock). At half the
   screen height (120 px) it sits in the bottom-left corner and fades in,
   opacity 0 to 1 easing over 2 s; the two rows above it are the Rockbox build
@@ -364,7 +364,7 @@ gone — Bluetooth is a Home item.
   load with a bar, memory, storage, I/O, the database, uptime.
 - **System › View Battery Usage**: the battery level against hours since the
   last charge, as a full-screen chart with a header. The log (a point every 5%,
-  sampled every 30 s) is kept in `.rockbox/newui/battery.txt`.
+  sampled every 30 s) is kept in `.rockbox/ui/battery.txt`.
 - **System › Debug**: Rockbox's debug menu, plus the UI gallery, CPU idle
   statistics and the temporary 1008 / 252 MHz switch for measuring power.
 
@@ -383,7 +383,7 @@ gone — Bluetooth is a Home item.
 ## 5. Code structure
 
 ```
-apps/newui/
+apps/ui/
   ui.h          design tokens: sizes, colours, the API
   ui_style.c    the eight palettes, the two selection styles, the accents
   ui_font.c     the two UI faces, the setting that picks one, the five slots
@@ -427,7 +427,7 @@ Connects to: `tagtree.c`/`tagcache.c` (library), `playback.c` events,
 | 6. Cover Flow | Covers, cache, animation, album sheet | Done |
 | 7. Pop-ups | Yes/no, splash, keyboard, USB, lock, boot | Done; the visualiser is not |
 | 8. Removal | Theme engine, skin parser, WPS, backdrops, voice, quick screen | Done |
-| 9. Polish | Transitions (done), accents (done), translations of the new `LANG_NEWUI_*` strings (open), power work (ongoing, see POWER.md) | Open |
+| 9. Polish | Transitions (done), accents (done), translations of the new `LANG_UI_*` strings (open), power work (ongoing, see POWER.md) | Open |
 
 ---
 
@@ -456,8 +456,8 @@ Connects to: `tagtree.c`/`tagcache.c` (library), `playback.c` events,
 | 4 | Album art: JPEG decode is slow, libraries without art look empty | Solved by the thumbnail cache (`ui_thumb.c`) and a placeholder only where a cover is genuinely missing |
 | 5 | Database dependency for Cover Flow | Album lists are built in one pass over the database when Cover Flow opens, and reused while the database is unchanged. No database format change was needed |
 | 6 | Memory (32 MB) | Cover caches are static: 24 × 48² and 16 × 150² pixels (~830 KB), Cover Flow's album/track pools ~290 KB. Fonts are cached per glyph, not wholesale |
-| 7 | Upstream drift | Accepted: this is a fork. New UI code stays in `apps/newui/` so conflicts stay local |
-| 8 | Translations | The new strings are English-only (`LANG_NEWUI_*`); other languages fall back |
+| 7 | Upstream drift | Accepted: this is a fork. New UI code stays in `apps/ui/` so conflicts stay local |
+| 8 | Translations | The new strings are English-only (`LANG_UI_*`); other languages fall back |
 
 ---
 
@@ -471,7 +471,7 @@ Connects to: `tagtree.c`/`tagcache.c` (library), `playback.c` events,
    alternative), so nothing is typeset in two faces at once (was Noto Sans CJK JP,
    before that Nimbus Sans, before that Source Sans 3). Glyphs load from the card,
    so file size costs disk, not RAM.
-3. **CJK**: deferred, not abandoned — `fonts/newui/mkfonts.sh` stays for a
+3. **CJK**: deferred, not abandoned — `fonts/ui/mkfonts.sh` stays for a
    later build; the generated faces are not committed until one exists.
 4. **Back** always goes to the parent screen, including from Now Playing.
 5. **Default look**: Dark theme, Classic selection (the accent band); the other

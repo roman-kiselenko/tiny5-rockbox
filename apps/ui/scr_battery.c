@@ -48,7 +48,7 @@
 #include "viewport.h"
 #include "ui.h"
 
-#define LOG_FILE    ROCKBOX_DIR "/newui/battery.txt"
+#define LOG_FILE    UI_DATA_DIR "/battery.txt"
 #define LOG_POINTS  64
 #define LOG_STEP    5               /* percent */
 #define LOG_EVERY   (30 * HZ)
@@ -63,8 +63,7 @@ static long next_check;
 
 static void save(void)
 {
-    if (!dir_exists(ROCKBOX_DIR "/newui"))
-        mkdir(ROCKBOX_DIR "/newui");
+    ui_data_dir();
     int fd = open(LOG_FILE, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (fd < 0)
         return;
@@ -231,15 +230,15 @@ static void header_text(struct header *h)
 static int header_left(const struct header *h)
 {
     const int body = ui_font(UI_FONT_BODY);
-    int lw = MAX(ui_text_width(body, str(LANG_NEWUI_SINCE_CHARGE)),
-                 ui_text_width(body, str(LANG_NEWUI_BATTERY_LEVEL)));
+    int lw = MAX(ui_text_width(body, str(LANG_UI_SINCE_CHARGE)),
+                 ui_text_width(body, str(LANG_UI_BATTERY_LEVEL)));
     return LCD_WIDTH - UI_MARGIN - h->value_w - 8 - lw - 4;
 }
 
 static void draw_header(const struct header *h)
 {
-    header_row(HDR_Y, h->value_w, str(LANG_NEWUI_SINCE_CHARGE), h->since);
-    header_row(HDR_Y + HDR_ROW_H, h->value_w, str(LANG_NEWUI_BATTERY_LEVEL),
+    header_row(HDR_Y, h->value_w, str(LANG_UI_SINCE_CHARGE), h->since);
+    header_row(HDR_Y + HDR_ROW_H, h->value_w, str(LANG_UI_BATTERY_LEVEL),
                h->level);
 }
 
@@ -252,7 +251,7 @@ static void draw(struct viewport *vp)
     char buf[48];
     struct header h;
 
-    ui_status_title(str(LANG_NEWUI_BATTERY_USAGE));
+    ui_status_title(str(LANG_UI_BATTERY_USAGE));
     ui_fill_rect(0, 0, vp->width, vp->height, bg);
     header_text(&h);
 
@@ -320,7 +319,7 @@ static void draw(struct viewport *vp)
 
     if (npts == 0)
         ui_text_vcenter(CH_X0, top, ph, row, UI_COL_TEXT2,
-                        str(LANG_NEWUI_BATTERY_NO_DATA), pw, 0);
+                        str(LANG_UI_BATTERY_NO_DATA), pw, 0);
     else
     {
         for (int g = 0; g <= ticks; g++)

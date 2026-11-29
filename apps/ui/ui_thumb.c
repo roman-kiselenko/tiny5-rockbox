@@ -34,7 +34,7 @@
 #include "misc.h"
 #include "ui.h"
 
-#define THUMB_DIR   ROCKBOX_DIR "/newui/thumbs"
+#define THUMB_DIR   UI_DATA_DIR "/thumbs"
 #define THUMB_RAM   24
 #define COVER_RAM   16
 
@@ -124,7 +124,7 @@ static void store(const struct cache *c, uint32_t key, bool has_art,
     char name[MAX_PATH];
     if (!dir_exists(THUMB_DIR))
     {
-        mkdir(ROCKBOX_DIR "/newui");
+        ui_data_dir();
         mkdir(THUMB_DIR);
     }
     file_of(c, key, name, sizeof(name));

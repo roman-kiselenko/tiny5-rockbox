@@ -42,7 +42,7 @@
 #include "line.h"
 #include "fixedpoint.h"
 #include "string-extra.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 /* these are static to make scrolling work */
 static struct viewport list_text[NB_SCREENS], title_text[NB_SCREENS];
@@ -68,7 +68,7 @@ void gui_synclist_scroll_stop(struct gui_synclist *lists)
     }
 }
 
-/* The list is drawn by the new UI's rules (docs/newui/PLAN.md §2):
+/* The list is drawn by the new UI's rules (docs/ui/PLAN.md §2):
  * black rows of list->line_height (UI_ROW_H), an optional title row with
  * a hairline under it, the selection as a full-width accent bar (Classic),
  * a chevron on rows that open a submenu or folder, and a thin scrollbar.

@@ -32,7 +32,7 @@
 #include "font.h"
 #include "file.h"
 #include "menu.h"
-#include "newui/ui.h"
+#include "ui/ui.h"
 #include "button.h"
 #include "kernel.h"
 #include "debug.h"

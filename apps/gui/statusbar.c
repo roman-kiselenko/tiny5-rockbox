@@ -37,9 +37,9 @@
 #ifdef HAVE_BLUETOOTH
 #include "bluetooth/bluetooth.h"
 #endif
-#include "newui/ui.h"
+#include "ui/ui.h"
 
-/* The built-in status bar, drawn by the new UI (apps/newui/ui_status.c).
+/* The built-in status bar, drawn by the new UI (apps/ui/ui_status.c).
  * This file gathers the state and decides when to redraw. */
 
 struct gui_syncstatusbar statusbars;
@@ -140,7 +140,7 @@ bool gui_statusbar_draw(struct gui_statusbar * bar, bool force_redraw, struct vi
         struct ui_status st = {
             .playmode = bar->info.playmode,
             .keylock = bar->info.keylock,
-            .time = global_settings.newui_clock && valid_time(bar->time) ?
+            .time = global_settings.ui_clock && valid_time(bar->time) ?
                     bar->time : NULL,
             .title = ui_status_get_title(),
             .clock_24h = !global_settings.timeformat,

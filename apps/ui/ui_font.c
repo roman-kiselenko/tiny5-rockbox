@@ -24,14 +24,14 @@
 #include "settings.h"
 #include "ui.h"
 
-/* Faces serve the whole UI, chosen at runtime by the newui_font setting:
+/* Faces serve the whole UI, chosen at runtime by the ui_font setting:
  * the default Tiny5 Mono (a 9 px pixel font, SIL OFL 1.1,
  * https://github.com/Gissio/font_Tiny5Mono) and the alternate Kode Mono
- * Regular (fonts/newui/14-KodeMono-Regular.fnt). Both are installed by
- * buildzip from fonts/newui, and glyphs load from the card on demand into
+ * Regular (fonts/ui/14-KodeMono-Regular.fnt). Both are installed by
+ * buildzip from fonts/ui, and glyphs load from the card on demand into
  * the font's cache, so their size costs disk, not RAM. Each face is one
  * size for all five slots below; keeping the enum lets the sizes diverge
- * again later (see fonts/newui/mkfonts.sh for upscaled faces).
+ * again later (see fonts/ui/mkfonts.sh for upscaled faces).
  *
  * The faces are expected to be loaded, so they are kept in a table keyed by
  * the setting; ui_font() picks the active family's id for the slot asked. */
@@ -55,7 +55,7 @@ static bool loaded;
  * back to the default) */
 static int ui_active_family(void)
 {
-    int f = global_settings.newui_font;
+    int f = global_settings.ui_font;
     if (f < 0 || f >= UI_FONT_FAMILY_COUNT)
         f = UI_FONT_FAMILY_TINY5;
     return f;
@@ -106,7 +106,7 @@ int ui_font(enum ui_font f)
     return loaded ? font_ids[ui_active_family()][f] : FONT_SYSFIXED;
 }
 
-/* Re-pin the UI font to the family now selected (call after newui_font
+/* Re-pin the UI font to the family now selected (call after ui_font
  * changes) so every screen follows the setting */
 void ui_font_apply(void)
 {

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """svg2poly.py - turn an SVG glyph into polygons the firmware can fill.
 
-    ./svg2poly.py docs/logo/rockbox-clef.svg > apps/newui/clef_geometry.h
-    ./svg2poly.py docs/logo/rockbox-icon.svg  > apps/newui/logo_geometry.h
+    ./svg2poly.py docs/logo/rockbox-clef.svg > apps/ui/clef_geometry.h
+    ./svg2poly.py docs/logo/rockbox-icon.svg  > apps/ui/logo_geometry.h
 
 Reads the <path> elements of an SVG, flattens every curve into line
 segments, normalises the shape into a GRID x GRID box (aspect kept, the

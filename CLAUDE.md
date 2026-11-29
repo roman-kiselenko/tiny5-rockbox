@@ -22,7 +22,7 @@ screens.
 - Buttons: POWER, MENU, BACK, PLAY, PREV/NEXT, VOL_UP/VOL_DOWN, and a scroll
   wheel (`BUTTON_SCROLL_BACK`/`BUTTON_SCROLL_FWD`). Keymap: `apps/keymaps/keymap-erosq.c`.
 - Power locks the keys and blanks the display from any screen (`action.c`
-  softlock → `apps/newui/scr_lock.c`); one press wakes it after the backlight
+  softlock → `apps/ui/scr_lock.c`); one press wakes it after the backlight
   timeout, held Power shuts the player off.
 
 ## Build
@@ -44,13 +44,13 @@ Other build types still supported: `--type=w` (warble codec test tool),
 `u` USB serial, `m` small C lib, `x` LTO). Profiling (`p`) does not build on
 MIPS (also broken upstream).
 
-The UI's faces are committed as `.fnt`: `fonts/newui/08-Tiny5Mono.fnt` (from
-`08-Tiny5Mono.bdf` via `convbdf`) and `fonts/newui/14-KodeMono-Regular.fnt` (from
+The UI's faces are committed as `.fnt`: `fonts/ui/08-Tiny5Mono.fnt` (from
+`08-Tiny5Mono.bdf` via `convbdf`) and `fonts/ui/14-KodeMono-Regular.fnt` (from
 `fonts/KodeMono-Regular.ttf` via `convttf`). A normal build needs no FreeType.
-`newui_font` picks one of the two for the whole interface; Tiny5 Mono is the
+`ui_font` picks one of the two for the whole interface; Tiny5 Mono is the
 default because it carries the transport and status glyphs and the Cyrillic the
 UI can be asked to draw. The Noto CJK faces are not committed;
-`make -C tools convttf` (needs libfreetype-dev) plus `fonts/newui/mkfonts.sh`
+`make -C tools convttf` (needs libfreetype-dev) plus `fonts/ui/mkfonts.sh`
 generates them when a CJK build is started.
 
 Simulator keys: arrows = scroll wheel / prev / next, Enter = play/select,
@@ -139,7 +139,7 @@ through `bde005189c` (Thiago Lugli's manager/menu/settings), cherry-picked with
 
 ## Battery and power work
 
-See `docs/newui/POWER.md` for the plan, measurements and what is left.
+See `docs/ui/POWER.md` for the plan, measurements and what is left.
 Done: no drawing while the screen is off; the LCD waits for the end of a frame
 on interrupts instead of polling; the Broadcom controller's sleep mode is
 enabled (BT_WAKE asserted only while sending); the DAC and headphone amp are
@@ -151,8 +151,8 @@ the target debug menu. Not done: CPU frequency scaling (the biggest remaining
 gain).
 
 Battery usage is logged (a point every 5%, sampled every 30 s) to
-`.rockbox/newui/battery.txt` and shown as a chart in System › View Battery
-Usage (`apps/newui/scr_battery.c`).
+`.rockbox/ui/battery.txt` and shown as a chart in System › View Battery
+Usage (`apps/ui/scr_battery.c`).
 
 ## Releases
 
@@ -182,22 +182,22 @@ build), `prune.py` (find unused files). Their docstrings explain usage.
 ## The UI: decisions
 
 The design, as built — grid, colours, fonts, rows, motion, every screen, and
-how it differs from the original plan — is in `docs/newui/PLAN.md`.
+how it differs from the original plan — is in `docs/ui/PLAN.md`.
 
 1. **Code-drawn UI, no themes.** The UI is drawn directly in C
-   (`apps/newui/`); the theme engine is gone.
+   (`apps/ui/`); the theme engine is gone.
 2. **Not an iPod-style design.** The iPod classic and the Q2 Pod spec were the
    starting reference and are no longer followed: text-first screens, one
    monospace font, flat selection bands, drawn shapes instead of bitmaps. Cover
    Flow stayed because it works, not because the iPod had it. Some comments in
-   `apps/newui/` still say "as on the iPod" — they are leftovers.
+   `apps/ui/` still say "as on the iPod" — they are leftovers.
 3. **Font: Tiny5 Mono** (9 px, SIL OFL 1.1,
    https://github.com/Gissio/font_Tiny5Mono) in every UI slot; Kode Mono Regular
    (14 px) is the alternative, also chosen for the whole interface at once. Rows
    are 16 px, art rows 48 px, two-line rows 24 px, status bar 22 px. Tiny5 covers
    Latin, Greek, Cyrillic and IPA; Kode Mono only Latin.
 4. **CJK is deferred, not dropped.** Tiny5 Mono and Kode Mono are the only faces
-   installed. `fonts/newui/mkfonts.sh` (with `tools/convttf`) is kept
+   installed. `fonts/ui/mkfonts.sh` (with `tools/convttf`) is kept
    as the seed for a Chinese/Japanese/Korean build; the Noto faces themselves are
    no longer in the tree.
 5. **Cover Flow over the music database.**
@@ -217,7 +217,7 @@ how it differs from the original plan — is in `docs/newui/PLAN.md`.
      placeholder.
    - The "no art" mark is the **Rockbox clef**, not a bitmap:
      `tools/svg2poly.py` flattens `docs/logo/rockbox-clef.svg` into the
-     committed `apps/newui/clef_geometry.h`, and `apps/newui/ui_mark.c`
+     committed `apps/ui/clef_geometry.h`, and `apps/ui/ui_mark.c`
      (`ui_clef_draw`, `ui_clef_fill`) fills it even-odd, anti-aliased by
      sampling each pixel row on four sub-scanlines, with the coverage cached
      per size so list rows redraw cheaply. The same file draws the boot
@@ -228,22 +228,22 @@ how it differs from the original plan — is in `docs/newui/PLAN.md`.
      bitmap is gone.
    - Decoding JPEGs while scrolling is too slow on the X1000: covers are
      decoded once and saved pre-scaled on the card
-     (`/.rockbox/newui/thumbs`, 48 px for list rows = `UI_THUMB`, 150 px for
+     (`/.rockbox/ui/thumbs`, 48 px for list rows = `UI_THUMB`, 150 px for
      Cover Flow = `UI_COVER`, or a one-byte "no art" marker holding
      `NOART_VERSION`), with a RAM cache of 24 thumbs and 16 covers
-     (`apps/newui/ui_thumb.c`). `NOART_VERSION` is bumped whenever the
+     (`apps/ui/ui_thumb.c`). `NOART_VERSION` is bumped whenever the
      decoders learn to read more covers, so the ones they could not read are
      tried again. Background cover building pauses when the screen is off or
      music is playing.
-6. **Look settings** (`Settings › General › Display`): `newui_theme`
+6. **Look settings** (`Settings › General › Display`): `ui_theme`
    (dark, light, nord, gotham, rose-pine, tokyo-night, one-light, github-light),
-   `newui_style` (classic accent band / minimal band), `newui_font` (tiny5,
-   kodemono), `newui_clock`. The
+   `ui_style` (classic accent band / minimal band), `ui_font` (tiny5,
+   kodemono), `ui_clock`. The
    accent is derived from the theme, there is no accent setting. Plus
    `skip_startup_anim`.
 7. **Home carries the collection.** Along its bottom edge, in the theme's
    secondary grey, the tag database's size: `1246 tracks · 41 h 12 min`. The
-   total of `tag_length` is summed once and cached in `apps/newui/scr_home.c`,
+   total of `tag_length` is summed once and cached in `apps/ui/scr_home.c`,
    keyed on the database's entry count, scan progress and commit step, and Home
    redraws the line when it changes; while the database is committing the line
    says so instead. Pop-up progress bars are flat bands, not pills, and the
@@ -253,7 +253,7 @@ how it differs from the original plan — is in `docs/newui/PLAN.md`.
 
 ## Where the UI code lives
 
-- `apps/newui/`: the new UI, `ui.h` being the design tokens and API.
+- `apps/ui/`: the new UI, `ui.h` being the design tokens and API.
   - screens: `scr_home.c`, `scr_np.c` (Now Playing, driven by `gui/wps.c`),
     `scr_coverflow.c` (+ its album sheet), `scr_stats.c` (System Status),
     `scr_battery.c` (Battery Usage chart), `scr_lock.c`
@@ -273,16 +273,16 @@ how it differs from the original plan — is in `docs/newui/PLAN.md`.
 - `apps/gui/viewport.c`: the status bar / full-screen stack;
   `apps/gui/statusbar.c`: feeds it
 - `apps/tree.c`, `apps/filetree.c`: file browser; `apps/tagtree.c`: database browser
-- `apps/gui/wps.c`: Now Playing's logic (drawn by `newui/scr_np.c`);
+- `apps/gui/wps.c`: Now Playing's logic (drawn by `ui/scr_np.c`);
   `apps/onplay.c`: context menu
 - `apps/settings_list.c`: all settings definitions
 - `firmware/drivers/lcd-16bit*.c`, `firmware/export/lcd.h`: LCD drawing API
 
 ## References
 
-- `docs/newui/PLAN.md` — the design as built, with the deltas from the original
+- `docs/ui/PLAN.md` — the design as built, with the deltas from the original
   iPod-era draft.
-- `docs/newui/POWER.md` — battery review, measurements, remaining steps.
+- `docs/ui/POWER.md` — battery review, measurements, remaining steps.
 - `docs/INTERFACE.md` (screens, controls, fonts), `docs/BLUETOOTH.md` (the
   Bluedroid port and driver), `docs/CUT-DOWN.md` (what was removed from
   upstream), `docs/DEVELOPING.md` (build types, simulator testing, releases).

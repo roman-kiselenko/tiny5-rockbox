@@ -28,7 +28,7 @@
 #include "viewport.h"
 #include "font.h"
 #include "misc.h" /* get_current_activity */
-#include "newui/ui.h"
+#include "ui/ui.h"
 
 /* Splashes are the new UI's pop-up panel (PLAN.md §4.8): bold text,
  * centred and word wrapped, on a rounded panel over the current screen;

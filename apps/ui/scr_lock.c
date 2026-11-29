@@ -118,7 +118,7 @@ static void draw(struct viewport *vp)
         ui_text(UI_MARGIN, y + (lines - 1) * LOCK_LINE_H, small, UI_COL_MUTED,
                 fmt, tw, 0);
 
-    ui_text(UI_MARGIN, hint_y, small, UI_COL_MUTED, str(LANG_NEWUI_UNLOCK_HINT),
+    ui_text(UI_MARGIN, hint_y, small, UI_COL_MUTED, str(LANG_UI_UNLOCK_HINT),
             vp->width - 2 * UI_MARGIN, 0);
     lcd_update_viewport();
     lcd_set_viewport(last);
