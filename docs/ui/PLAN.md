@@ -164,6 +164,10 @@ and `tools/convttf` remain as the starting point for a CJK build.
 | Two-line row (`UI_LINE2_ROW_H`) | 24 px | 9 | Name, grey second line |
 | Art row (`UI_ART_ROW_H`) | 48 px | 4 | A `UI_THUMB` (48 px) cover filling the row, name + grey second line after it |
 
+The figures are for Tiny5 Mono. A row is never shorter than its font needs, so
+with the taller Kode Mono the two-line row becomes 2 lines + the 6 px gap = 34
+px, and a page of the Songs/Albums lists holds 6 rows instead of 9.
+
 Selection is one flat band in the selection colour, edge to edge, exactly as
 Home draws it — no card, no border, no gloss (`ui_selection()`). Long text is
 shortened with `…`; only the selected row's text scrolls. A 3 px scrollbar sits

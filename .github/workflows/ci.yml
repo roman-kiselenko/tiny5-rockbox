@@ -1,6 +1,6 @@
 name: CI
 
-# Builds everything the commit gate in CLAUDE.md requires: firmware,
+# Builds everything the commit gate in AGENTS.md requires: firmware,
 # simulator, warble. Runs on pushes to master and on pull requests; tags are
 # handled by Release.yml.
 

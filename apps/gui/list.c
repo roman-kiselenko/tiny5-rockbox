@@ -121,12 +121,18 @@ int list_get_nb_lines(struct gui_synclist *list, enum screen_type screen)
 
 void list_init_item_height(struct gui_synclist *list, enum screen_type screen)
 {
-    /* the new UI's row height; never less than the font needs */
+    /* the new UI's row height; never less than the font needs. A row with a
+     * second line needs two lines plus the gap between them, so the height
+     * grows with the face: UI_LINE2_ROW_H is the Tiny5 figure, a bigger font
+     * (Kode Mono, 14 px) would otherwise have its lines overlapping */
     struct viewport *vp = list->parent[screen];
-    int line_height = font_get(vp->font)->height + 4;
+    int font_h = (int)font_get(vp->font)->height;
+    int line_height = font_h + 4;
+    int two_line_height = 2 * font_h + 6;
     list->line_height[screen] = MAX(line_height,
                     !list->callback_get_art_row ? UI_ROW_H :
-                    list->art_cover ? UI_ART_ROW_H : UI_LINE2_ROW_H);
+                    list->art_cover ? UI_ART_ROW_H :
+                    MAX(UI_LINE2_ROW_H, two_line_height));
 }
 
 static void gui_synclist_init_display_settings(struct gui_synclist * list)

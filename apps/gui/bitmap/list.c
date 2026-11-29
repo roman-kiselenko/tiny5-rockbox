@@ -113,12 +113,18 @@ static void draw_art_row(struct viewport *vp, int y, int row_h,
     int row = ui_font(UI_FONT_ROW), body = ui_font(UI_FONT_BODY);
     if (line2[0])
     {
-        int top = y + (row_h - font_get(row)->height - font_get(body)->height) / 2;
+        /* heights are unsigned: cast before subtracting, otherwise a row
+         * shorter than the two lines wraps to a huge offset and the text
+         * is drawn off screen */
+        int h_row = (int)font_get(row)->height, h_body = (int)font_get(body)->height;
+        int top = y + (row_h - h_row - h_body) / 2;
+        if (top < y)
+            top = y; /* the lines do not fit: keep the title inside the band */
         ui_text(tx, top, row, selected ? ui_sel_text() : UI_COL_TEXT, name, tw, -1);
         /* a TAB splits the second line: the part after it stays whole,
          * on the right */
         unsigned col2 = selected ? ui_sel_text2() : UI_COL_TEXT2;
-        int y2 = top + font_get(row)->height, lw = tw;
+        int y2 = top + h_row, lw = tw;
         char *tab = strchr(line2, '\t');
         if (tab)
         {
